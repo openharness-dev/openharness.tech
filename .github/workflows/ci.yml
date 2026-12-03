@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Lint, typecheck, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          SITE_URL: https://openharness.tech
+          APP_URL: https://app.openharness.tech
+      - name: npm audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=high
+
+  docker:
+    name: Docker image serves the site with its headers
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t site:ci .
+      - run: docker run -d --name site -p 8080:8080 site:ci
+      - name: Checks
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 20); do curl -fsS localhost:8080/healthz && break; sleep 1; done
+          curl -fsS localhost:8080/ | grep -q "Every component of the harness"
+          curl -fsS localhost:8080/ | grep -q 'href="https://app.openharness.tech/build"'
+          headers=$(curl -fsSI localhost:8080/)
+          echo "$headers"
+          echo "$headers" | grep -qi "content-security-policy: default-src 'self'; script-src 'self' 'sha256-"
+          echo "$headers" | grep -qi "x-frame-options: DENY"
+          echo "$headers" | grep -qi "strict-transport-security"
+          [ "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/no-such-page)" = 404 ]
+          curl -fsS localhost:8080/robots.txt | grep -q "Sitemap: https://openharness.tech/sitemap.xml"
+          docker inspect -f '{{.Config.User}}' site:ci | grep -qv '^$'
+      - if: always()
+        run: docker logs site

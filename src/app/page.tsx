@@ -1,0 +1,329 @@
+import { APP_URL, GITHUB_URL as GITHUB } from "@/config";
+import { Brand } from "@/components/brand";
+
+// The landing page. Every link into the product is absolute: the app lives
+// on its own domain (app.openharness.tech).
+
+const components: { title: string; summary: string }[] = [
+  { title: "Identity & API", summary: "Name the agent and shape the OpenAI-compatible endpoint it serves." },
+  { title: "Model adapter", summary: "Pick the provider, model, sampling and a fallback chain for outages." },
+  { title: "System prompt", summary: "Compose the instructions the model sees on every request." },
+  { title: "Tools", summary: "Built-in tools, your own HTTP tools, and MCP servers." },
+  { title: "Skills", summary: "Reusable instructions the agent loads only when it needs them." },
+  { title: "Memory", summary: "Fixed notes, plus a store the agent writes to and recalls from." },
+  { title: "Sessions", summary: "Stateless like OpenAI, or server-side conversation history." },
+  { title: "Context management", summary: "Compaction and tool-output pruning when the window fills up." },
+  { title: "Agent loop", summary: "ReAct, plan-then-execute or one shot, with optional self-checking." },
+  { title: "Sub-agents", summary: "Specialists with their own prompt and tools, for clean delegation." },
+  { title: "Permissions & sandbox", summary: "Which tools run, in which workspace, with webhook approvals." },
+  { title: "Guardrails", summary: "Block, redact or log what goes in and what comes out." },
+  { title: "Hooks", summary: "Webhooks, logs or injected context at every lifecycle event." },
+  { title: "Observability", summary: "Structured logs, JSONL traces and token usage per request." },
+];
+
+const steps = [
+  { n: "01", title: "Start from a preset", body: "Minimal proxy, research assistant, coding agent or support agent, or a blank spec." },
+  { n: "02", title: "Shape every component", body: "Walk through all 14 parts of the harness. Each step explains what it does and why." },
+  { n: "03", title: "Test it live", body: "Chat with your agent in the browser, with tool calls and traces, before you ship anything." },
+  { n: "04", title: "Download one binary", body: "macOS, Linux or Windows, Intel or ARM. Optionally with a Dockerfile and Compose file." },
+];
+
+const features = [
+  {
+    title: "Speaks OpenAI",
+    body: "POST /v1/chat/completions with streaming, plus /v1/models. Point any OpenAI SDK, LangChain app or IDE plugin at it and change nothing else.",
+  },
+  {
+    title: "One file, no runtime",
+    body: "A single static binary of a few megabytes with your spec built in. No Python, no Node, no containers required, though a Docker bundle is one click away.",
+  },
+  {
+    title: "Any model",
+    body: "Any OpenAI-compatible API (OpenAI, DeepSeek, OpenRouter, Ollama, vLLM and more) or Anthropic, with fallbacks when a provider is down.",
+  },
+  {
+    title: "Your keys stay yours",
+    body: "Specs and binaries never contain secrets. The agent reads its model key from its own environment and talks to the provider directly.",
+  },
+  {
+    title: "Real tools, safely",
+    body: "Files, shell, web and HTTP tools and MCP servers, confined to a workspace and gated by allow/deny rules or a webhook that approves each call.",
+  },
+  {
+    title: "Debuggable",
+    body: "Every step, tool call and model request is written as a trace event, so you can replay exactly what your agent did and why.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What is an agent harness?",
+    a: "Everything around the model that turns it into an agent: the prompt assembly, tools, memory, the loop that decides what to do next, permissions, guardrails, hooks and logging. Most frameworks hard-code these choices. OpenHarness makes each one a setting you control.",
+  },
+  {
+    q: "Do I need an account?",
+    a: "No. The builder works without one: design, test and download as much as you like. An account adds organizations, teammates with roles and an audit log, and soon saved harnesses with version history.",
+  },
+  {
+    q: "Which models can I use?",
+    a: "Any provider with an OpenAI-compatible API, including OpenAI, DeepSeek, OpenRouter, Together, Groq, Ollama and vLLM, plus Anthropic. You can set a fallback chain, and sub-agents can use different models.",
+  },
+  {
+    q: "Where does my agent run, and who sees my data?",
+    a: "Wherever you run the binary: your laptop, a server, a container. It calls your model provider directly; nothing passes through OpenHarness. When you test in the browser, the key you paste is held in memory for that preview only and never stored.",
+  },
+  {
+    q: "How do I protect the endpoint?",
+    a: "Turn on API keys in the Identity & API step. The binary then requires a bearer token on every request, read from an environment variable you choose, so keys never live in the file.",
+  },
+  {
+    q: "Can I deploy it to my cloud from here?",
+    a: "That's next on the roadmap: one-click deploys to AWS, then Google Cloud and Azure, running in your own account, with an endpoint, API keys and scaling managed from OpenHarness. Today you download the binary or Docker bundle and run it anywhere.",
+  },
+];
+
+export default function Home() {
+  const app = APP_URL;
+  return (
+    <>
+      <header className="topbar">
+        <Brand />
+        <nav className="topbar-nav" aria-label="Main">
+          <a className="hide-sm" href="#how">
+            How it works
+          </a>
+          <a className="hide-sm" href="#components">
+            Components
+          </a>
+          <a className="hide-sm" href="#faq">
+            FAQ
+          </a>
+          <a className="hide-sm" href={GITHUB} rel="noreferrer">
+            GitHub
+          </a>
+          <a href={`${app}/sign-in`}>Sign in</a>
+          <a className="btn small" href={`${app}/build`}>
+            Start building
+          </a>
+        </nav>
+      </header>
+
+      <main className="landing" id="main">
+        {/* ------------------------------------------------------------ hero */}
+        <section className="start">
+          <div className="hero">
+            <div>
+              <p className="eyebrow">Agent harness builder</p>
+              <h1 className="hero-title">
+                Every component of the harness is <em>yours</em>.
+              </h1>
+              <p className="hero-sub">
+                Pick the model, write the prompt, wire up tools, skills, memory, the loop, sub-agents, permissions,
+                guardrails and hooks. Test it here, then download a single binary that serves an OpenAI-compatible API.
+              </p>
+              <div className="hero-ctas">
+                <a className="cta" href={`${app}/build`}>
+                  <span>Start building</span>
+                  <span className="cta-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+                <a className="btn secondary" href={`${app}/sign-up`}>
+                  Create a free account
+                </a>
+              </div>
+              <p className="hero-note">No account needed to build, test and download.</p>
+            </div>
+            <div className="card terminal" aria-label="Running a downloaded agent">
+              <div className="terminal-bar">
+                <span />
+                <span />
+                <span />
+                <em>terminal</em>
+              </div>
+              <pre>
+                <code>
+                  <span className="t-dim">$</span> DEEPSEEK_API_KEY=… ./research-agent{"\n"}
+                  <span className="t-dim">listening on 127.0.0.1:8080/v1</span>
+                  {"\n\n"}
+                  <span className="t-dim">$</span> curl localhost:8080/v1/chat/completions \{"\n"}
+                  {"    "}-d &apos;{"{"}&quot;model&quot;:&quot;research-agent&quot;,{"\n"}
+                  {"         "}&quot;messages&quot;:[{"{"}&quot;role&quot;:&quot;user&quot;,{"\n"}
+                  {"         "}&quot;content&quot;:&quot;Compare 3 vector DBs&quot;{"}"}]{"}"}&apos;{"\n\n"}
+                  <span className="t-dim">{"{"}&quot;choices&quot;:[{"{"}&quot;message&quot;:{"{"}</span>
+                  {"\n"}
+                  <span className="t-dim">{"  "}&quot;content&quot;:&quot;I checked 6 sources…&quot;</span>
+                </code>
+              </pre>
+            </div>
+          </div>
+          <div className="hero-flow" aria-hidden="true">
+            <span>spec.json</span>→<span>go build</span>→<span>./agent</span>→<span>POST /v1/chat/completions</span>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------- strip */}
+        <section className="strip" aria-label="Compatibility">
+          <p>
+            <strong>Models:</strong> OpenAI · Anthropic · DeepSeek · OpenRouter · Ollama · vLLM · any OpenAI-compatible
+            API
+          </p>
+          <p>
+            <strong>Runs on:</strong> macOS · Linux · Windows · Docker, on Intel and ARM
+          </p>
+        </section>
+
+        {/* ---------------------------------------------------- how it works */}
+        <section className="band" id="how">
+          <p className="eyebrow">How it works</p>
+          <h2 className="band-title">From idea to endpoint in four steps</h2>
+          <ol className="steps">
+            {steps.map((s) => (
+              <li key={s.n} className="card step">
+                <span className="num">{s.n}</span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ------------------------------------------------------ components */}
+        <section className="band" id="components">
+          <p className="eyebrow">The anatomy of an agent</p>
+          <h2 className="band-title">14 components. All of them editable.</h2>
+          <p className="band-sub">
+            Most agent frameworks make these decisions for you. OpenHarness turns each one into a setting, and explains
+            the trade-off as you go.
+          </p>
+          <ol className="component-grid">
+            {components.map((c, i) => (
+              <li key={c.title} className="card component">
+                <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{c.title}</h3>
+                <p>{c.summary}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* -------------------------------------------------------- features */}
+        <section className="band" id="features">
+          <p className="eyebrow">What you download</p>
+          <h2 className="band-title">A real service, not a notebook</h2>
+          <div className="feature-grid">
+            {features.map((f) => (
+              <div key={f.title} className="feature">
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------ code */}
+        <section className="band split">
+          <div>
+            <p className="eyebrow">Drop-in</p>
+            <h2 className="band-title">Use it like OpenAI</h2>
+            <p className="band-sub">
+              Change the base URL and keep your code. Streaming, tool calls and multi-turn sessions work through the same
+              API your app already speaks.
+            </p>
+          </div>
+          <pre className="card code">
+            <code>
+              <span className="t-dim">from</span> openai <span className="t-dim">import</span> OpenAI{"\n\n"}
+              client = OpenAI({"\n"}
+              {"    "}base_url=<span className="t-str">&quot;http://localhost:8080/v1&quot;</span>,{"\n"}
+              {"    "}api_key=<span className="t-str">&quot;your-agent-key&quot;</span>,{"\n"}){"\n\n"}
+              reply = client.chat.completions.create({"\n"}
+              {"    "}model=<span className="t-str">&quot;research-agent&quot;</span>,{"\n"}
+              {"    "}messages=[{"{"}
+              <span className="t-str">&quot;role&quot;</span>: <span className="t-str">&quot;user&quot;</span>,{"\n"}
+              {"               "}<span className="t-str">&quot;content&quot;</span>: <span className="t-str">&quot;Summarize this week&apos;s PRs&quot;</span>
+              {"}"}],{"\n"}
+              {"    "}stream=<span className="t-dim">True</span>,{"\n"})
+            </code>
+          </pre>
+        </section>
+
+        {/* ----------------------------------------------------------- teams */}
+        <section className="band" id="teams">
+          <p className="eyebrow">For teams</p>
+          <h2 className="band-title">Build agents together</h2>
+          <div className="feature-grid">
+            <div className="feature">
+              <h3>Organizations and roles</h3>
+              <p>Invite teammates as owners, admins, developers, viewers or billing contacts. Every role is enforced on the server.</p>
+            </div>
+            <div className="feature">
+              <h3>Audit log</h3>
+              <p>Who invited whom, who changed a role, who renamed what. Append-only, kept even after an org is deleted.</p>
+            </div>
+            <div className="feature">
+              <h3>Secure accounts</h3>
+              <p>Email verification, two-factor codes, passkeys, GitHub and Google sign-in, and a list of every signed-in device.</p>
+            </div>
+          </div>
+          <div className="card roadmap">
+            <h3>On the roadmap</h3>
+            <ul>
+              <li>Saved harnesses with version history, diffs and dev, staging and production environments</li>
+              <li>One-click deploys to AWS, then Google Cloud and Azure, in your own account</li>
+              <li>Endpoints with API keys, autoscaling, rollbacks and usage metrics, managed from here</li>
+              <li>Signed binaries, a CLI and a public API</li>
+            </ul>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------- faq */}
+        <section className="band" id="faq">
+          <p className="eyebrow">FAQ</p>
+          <h2 className="band-title">Questions</h2>
+          <div className="faq">
+            {faqs.map((f) => (
+              <details key={f.q} className="card">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------- final cta */}
+        <section className="band final">
+          <h2 className="band-title">Build your agent. Own every part of it.</h2>
+          <div className="hero-ctas">
+            <a className="cta" href={`${app}/build`}>
+              <span>Start building</span>
+              <span className="cta-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+            <a className="btn secondary" href={GITHUB} rel="noreferrer">
+              View on GitHub
+            </a>
+          </div>
+        </section>
+
+        <div className="hero-mark" aria-hidden="true">
+          OpenHarness
+        </div>
+      </main>
+
+      <footer className="footer">
+        <Brand />
+        <nav aria-label="Footer">
+          <a href={`${app}/build`}>Builder</a>
+          <a href={`${app}/sign-in`}>Sign in</a>
+          <a href={`${app}/sign-up`}>Create account</a>
+          <a href={GITHUB} rel="noreferrer">
+            GitHub
+          </a>
+        </nav>
+        <p className="muted">© 2026 OpenHarness</p>
+      </footer>
+    </>
+  );
+}
