@@ -63,7 +63,7 @@ const faqs = [
   },
   {
     q: "Do I need an account?",
-    a: "No. The builder works without one: design, test and download as much as you like. An account adds organizations, teammates with roles and an audit log, and soon saved harnesses with version history.",
+    a: "Yes, a free one. Your harnesses are saved with their version history, test runs and downloads are tied to your organization, and teammates join with roles and an audit log. Signing up takes an email address, or GitHub or Google.",
   },
   {
     q: "Which models can I use?",
@@ -103,7 +103,7 @@ export default function Home() {
             GitHub
           </a>
           <a href={`${app}/sign-in`}>Sign in</a>
-          <a className="btn small" href={`${app}/build`}>
+          <a className="btn small" href={`${app}/sign-up`}>
             Start building
           </a>
           <ThemeToggle />
@@ -124,17 +124,17 @@ export default function Home() {
                 guardrails and hooks. Test it here, then download a single binary that serves an OpenAI-compatible API.
               </p>
               <div className="hero-ctas">
-                <a className="cta" href={`${app}/build`}>
+                <a className="cta" href={`${app}/sign-up`}>
                   <span>Start building</span>
                   <span className="cta-arrow" aria-hidden="true">
                     ↗
                   </span>
                 </a>
-                <a className="btn secondary" href={`${app}/sign-up`}>
-                  Create a free account
+                <a className="btn secondary" href={`${app}/sign-in`}>
+                  Sign in
                 </a>
               </div>
-              <p className="hero-note">No account needed to build, test and download.</p>
+              <p className="hero-note">Free account. Build, test and download in minutes.</p>
             </div>
             <div className="card terminal" aria-label="Running a downloaded agent">
               <div className="terminal-bar">
@@ -297,7 +297,7 @@ export default function Home() {
         <section className="band final">
           <h2 className="band-title">Build your agent. Own every part of it.</h2>
           <div className="hero-ctas">
-            <a className="cta" href={`${app}/build`}>
+            <a className="cta" href={`${app}/sign-up`}>
               <span>Start building</span>
               <span className="cta-arrow" aria-hidden="true">
                 ↗
@@ -317,7 +317,6 @@ export default function Home() {
       <footer className="footer">
         <Brand />
         <nav aria-label="Footer">
-          <a href={`${app}/build`}>Builder</a>
           <a href={`${app}/sign-in`}>Sign in</a>
           <a href={`${app}/sign-up`}>Create account</a>
           <a href={GITHUB} rel="noreferrer">
