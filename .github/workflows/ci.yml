@@ -51,5 +51,11 @@ jobs:
           [ "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/no-such-page)" = 404 ]
           curl -fsS localhost:8080/robots.txt | grep -q "Sitemap: https://openharness.tech/sitemap.xml"
           docker inspect -f '{{.Config.User}}' site:ci | grep -qv '^$'
+          # Other domains redirect to the canonical one, keeping the path.
+          loc=$(curl -sI -H 'Host: old.example.com' localhost:8080/some/path?x=1 | tr -d '\r' | awk 'tolower($1)=="location:"{print $2}')
+          [ "$loc" = "https://openharness.tech/some/path?x=1" ] || { echo "::error::redirect went to '$loc'"; exit 1; }
+          [ "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: www.openharness.tech' localhost:8080/)" = 301 ]
+          [ "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: openharness.tech' localhost:8080/)" = 200 ]
+          [ "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: old.example.com' localhost:8080/healthz)" = 200 ]
       - if: always()
         run: docker logs site

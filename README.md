@@ -35,7 +35,7 @@ They are read at build time, so changing one needs a rebuild.
 ## Deploy (Coolify)
 
 1. New resource → this repository, **Dockerfile** build pack, branch `main`.
-2. Domain `https://openharness.tech:8080` (and `https://www.openharness.tech:8080` if you want www); 8080 is the container port.
+2. Domain `https://openharness.tech:8080`; 8080 is the container port. Add any other domain that should land on the site (`www.openharness.tech`, old domains) to the same resource: nginx answers them with a 301 to the same path on `SITE_URL`, over HTTPS with Coolify's certificate. (A registrar's "URL redirect" record usually can't do HTTPS, so browsers hang on it.)
 3. Build variables: `SITE_URL=https://openharness.tech`, `APP_URL=https://app.openharness.tech`, and optionally `OPENHARNESS_GA_ID`. In Coolify, tick **Build Variable** for each.
 4. DNS: an A record for `openharness.tech` pointing at the server.
 

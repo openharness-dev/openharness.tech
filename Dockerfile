@@ -15,6 +15,7 @@ RUN npm run lint && npm run typecheck && npm run build
 FROM nginxinc/nginx-unprivileged:1.31.7-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/build/security-headers.conf /etc/nginx/security-headers.conf
+COPY --from=build /app/build/canonical.conf /etc/nginx/canonical.conf
 COPY --from=build /app/out /usr/share/nginx/html
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
