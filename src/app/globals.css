@@ -22,8 +22,10 @@
   color-scheme: light;
 }
 
+/* Dark: follow the system unless the visitor picked a theme with the toggle
+   (data-theme on <html>, set before first paint from localStorage). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0e0e0e;
     --surface: #161616;
     --surface-2: #1b1b1b;
@@ -38,6 +40,22 @@
     --mark: rgb(255 255 255 / 0.1);
     color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e0e0e;
+  --surface: #161616;
+  --surface-2: #1b1b1b;
+  --border: #2c2c2c;
+  --border-strong: #565656;
+  --text: #f2f2f2;
+  --text-2: #c8c8c8;
+  --muted: #8b8b8b;
+  --accent: #f2f2f2;
+  --on-accent: #0b0b0b;
+  --grid: rgb(255 255 255 / 0.045);
+  --mark: rgb(255 255 255 / 0.1);
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -202,8 +220,14 @@ a { color: inherit; }
 }
 @media (max-width: 640px) {
   .topbar-nav { gap: 0.9rem; }
+  .topbar-nav a { white-space: nowrap; }
   .hide-sm { display: none; }
   .steps, .feature-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 400px) {
+  /* Phones: the mark alone stands in for the wordmark (it keeps its aria-label). */
+  .brand span { display: none; }
+  .topbar-nav { gap: 0.7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -211,3 +235,16 @@ a { color: inherit; }
 
 .skip { position: absolute; left: -999px; top: 0.5rem; z-index: 50; padding: 0.5rem 0.8rem; background: var(--accent); color: var(--on-accent); }
 .skip:focus { left: 0.5rem; }
+
+/* Theme toggle: shows the theme it switches to. Hidden until /theme.js runs. */
+.theme-toggle { flex: none; display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; border: 1px solid var(--border-strong); background: transparent; color: var(--text); cursor: pointer; }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { border-color: var(--text); background: var(--surface); }
+.theme-toggle svg { width: 16px; height: 16px; display: block; }
+.theme-toggle .sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+}
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }

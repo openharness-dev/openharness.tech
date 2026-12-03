@@ -30,14 +30,24 @@ export const viewport: Viewport = {
   ],
 };
 
+const THEME_BOOT =
+  "try{var t=localStorage.getItem('openharness.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // data-theme is set before hydration by the script below.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Apply a saved theme before first paint (no flash of the other one).
+            Hashed into the CSP by scripts/csp.mjs. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content
         </a>
         {children}
+        <script defer src="/theme.js" />
         {GA_ID ? (
           <>
             {/* External files only: the CSP allows no inline script it hasn't hashed. */}

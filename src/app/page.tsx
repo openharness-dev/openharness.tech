@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/theme-toggle";
 import { APP_URL, GITHUB_URL as GITHUB } from "@/config";
 import { Brand } from "@/components/brand";
 
@@ -105,6 +106,7 @@ export default function Home() {
           <a className="btn small" href={`${app}/build`}>
             Start building
           </a>
+          <ThemeToggle />
         </nav>
       </header>
 
