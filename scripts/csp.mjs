@@ -1,22 +1,49 @@
-// After `next build`: hash every inline <script> in the exported HTML and
-// write the security headers nginx sends (build/security-headers.conf).
+// After `next build`: drop the Next.js client runtime from the exported pages
+// (they are plain HTML with nothing to hydrate), hash every inline <script>
+// that is left, and write the security headers for Cloudflare (out/_headers)
+// and for nginx (build/security-headers.conf).
 // The CSP then allows exactly these scripts and nothing else inline: no
 // 'unsafe-inline', and no per-request nonce needed on a static site.
 import { createHash } from "node:crypto";
-import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT = "out";
 const appUrl = (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
 const ga = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
 
-function* html(dir) {
+function* files(dir, ext) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
-    if (statSync(p).isDirectory()) yield* html(p);
-    else if (name.endsWith(".html")) yield p;
+    if (statSync(p).isDirectory()) yield* files(p, ext);
+    else if (ext.test(name)) yield p;
   }
 }
+const html = (dir) => files(dir, /\.html$/);
+
+// The client runtime is removed below, so a client component would silently
+// stop working. Interactive bits belong in public/*.js (like theme.js).
+for (const file of files("src", /\.[jt]sx?$/)) {
+  if (/^\s*["']use client["']/m.test(readFileSync(file, "utf8"))) {
+    console.error(`csp: ${file} is a client component, but this site ships no React runtime (see scripts/csp.mjs)`);
+    process.exit(1);
+  }
+}
+for (const file of html(OUT)) {
+  const text = readFileSync(file, "utf8");
+  const slim = text
+    .replace(/<script[^>]*\ssrc="\/_next\/[^>]*><\/script>/g, "")
+    .replace(/<link[^>]*\sas="script"[^>]*>/g, "")
+    .replace(/<script id="_R_"[^>]*>[\s\S]*?<\/script>/g, "")
+    .replace(/<script>\(?self\.__next_f[\s\S]*?<\/script>/g, "");
+  if (/__next_f|_next\/static\/chunks\/[^"]*\.js/.test(slim)) {
+    console.error(`csp: ${file} still references the Next.js runtime; its markup changed`);
+    process.exit(1);
+  }
+  writeFileSync(file, slim);
+}
+for (const file of files(join(OUT, "_next"), /\.js$/)) rmSync(file);
+for (const file of files(OUT, /^(?!robots).*\.txt$/)) rmSync(file); // client-navigation payloads
 
 const hashes = new Set();
 let pages = 0;
@@ -62,7 +89,16 @@ writeFileSync(
     Object.entries(headers).map(([k, v]) => `add_header ${k} "${v}" always;`).join("\n") +
     "\n",
 );
-console.log(`csp: ${pages} pages, ${hashes.size} inline scripts hashed → build/security-headers.conf`);
+// Cloudflare Workers static assets read out/_headers (2,000 characters a line).
+const lines = [
+  "/*",
+  ...Object.entries(headers).map(([k, v]) => `  ${k}: ${v}`),
+  "/_next/static/*",
+  "  Cache-Control: public, max-age=31536000, immutable",
+];
+if (lines.some((l) => l.length > 2000)) throw new Error("csp: a line in _headers is over Cloudflare's 2,000-character limit");
+writeFileSync(join(OUT, "_headers"), lines.join("\n") + "\n");
+console.log(`csp: ${pages} pages, ${hashes.size} inline scripts hashed → out/_headers, build/security-headers.conf`);
 
 // Canonical host: any other domain pointed at this site (www, old domains)
 // gets a 301 to the same path on SITE_URL. localhost and 127.0.0.1 are

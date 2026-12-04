@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers static assets: no Worker code, just the files in out/.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "openharness-site",
+  "compatibility_date": "2026-11-15",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./out", "not_found_handling": "404-page" },
+  // Takes effect only while the openharness.tech DNS record is "Proxied".
+  // Set it back to "DNS only" to return to the server behind that record.
+  "routes": [{ "pattern": "openharness.tech/*", "zone_name": "openharness.tech" }]
+}
