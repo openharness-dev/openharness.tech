@@ -1,27 +1,126 @@
-/* The site is IBM's Carbon design system as it ships (src/styles/carbon.scss).
-   Only what Carbon has no class for lives here, in Carbon tokens. */
+/* The site is IBM's Carbon design system (src/styles/carbon.scss), in black
+   and white. Carbon supplies the components, type, spacing and colours; the
+   rules here only arrange them in the site's original layout, using Carbon
+   tokens throughout. */
+
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--cds-background); color: var(--cds-text-primary); }
+
+/* ----------------------------------------------------------------- header */
+
+/* Mark and name on the left, everything else on the right. */
+.oh-header .cds--header__name { gap: var(--cds-spacing-03); white-space: nowrap; }
+.oh-header__mark { flex: none; }
+.oh-header .theme-toggle { align-items: center; justify-content: center; }
+.oh-header .cds--header__nav { display: block; margin-inline-start: auto; }
+.oh-header .cds--header__nav::before { display: none; }
+.oh-header .cds--header__global { flex: none; align-items: center; gap: var(--cds-spacing-03); padding-inline-start: var(--cds-spacing-03); }
+.oh-header .cds--header__name + .cds--header__global { margin-inline-start: auto; }
+/* Below Carbon's large breakpoint keep only Sign in (Carbon hides the whole
+   nav there and folds it into a menu that needs JavaScript). */
+@media (max-width: 65.98rem) {
+  .oh-header .oh-hide-sm { display: none; }
+}
+@media (max-width: 25rem) {
+  /* Phones: the mark alone stands in for the name (the link keeps its label). */
+  .oh-header__word { display: none; }
+}
 
 /* The theme switch shows the theme it switches to. */
 :root .theme-toggle__to-light,
-:root[data-theme="dark"] .theme-toggle__to-dark {
-  display: none;
-}
-:root[data-theme="dark"] .theme-toggle__to-light {
-  display: inline;
-}
+:root[data-theme="dark"] .theme-toggle__to-dark { display: none; }
+:root[data-theme="dark"] .theme-toggle__to-light { display: inline; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle__to-dark {
-    display: none;
-  }
-  :root:not([data-theme="light"]) .theme-toggle__to-light {
-    display: inline;
-  }
+  :root:not([data-theme="light"]) .theme-toggle__to-dark { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle__to-light { display: inline; }
 }
 
-/* The footer band: Carbon has no footer component outside Carbon for IBM.com. */
-.site-footer {
-  margin-block-start: var(--cds-spacing-12);
-  padding-block: var(--cds-spacing-09);
-  background: var(--cds-background);
-  color: var(--cds-text-primary);
+/* ----------------------------------------------------------------- page */
+
+.oh-landing { padding-block-start: 3rem; overflow-x: clip; }
+.oh-landing .cds--css-grid:not(.cds--subgrid) { max-inline-size: 76rem; }
+.oh-landing h1, .oh-landing h2, .oh-landing h3, .oh-landing p { margin: 0; }
+
+.oh-eyebrow { text-transform: uppercase; letter-spacing: 0.06em; color: var(--cds-text-secondary); margin-block-end: var(--cds-spacing-05) !important; }
+.oh-title {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em;
+  font-weight: 600; text-transform: uppercase; max-inline-size: 22ch;
 }
+.oh-sub { margin-block-start: var(--cds-spacing-05) !important; color: var(--cds-text-secondary); max-inline-size: 62ch; }
+
+/* Hero: text beside the terminal, the build flow under both. */
+.oh-hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) var(--cds-spacing-07); align-items: center; row-gap: var(--cds-spacing-09); }
+.oh-hero__title {
+  font-size: clamp(2.5rem, 5.4vw, 4.4rem); line-height: 0.98; letter-spacing: -0.03em;
+  font-weight: 600; text-transform: uppercase;
+}
+.oh-hero__title em { font-style: normal; text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.08em; }
+.oh-hero__sub { margin-block-start: var(--cds-spacing-06) !important; color: var(--cds-text-secondary); max-inline-size: 58ch; }
+.oh-ctas { margin-block-start: var(--cds-spacing-07); }
+.oh-note { margin-block-start: var(--cds-spacing-04) !important; color: var(--cds-text-helper); }
+.oh-flow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-spacing-02); color: var(--cds-text-secondary); }
+.oh-flow__step { display: inline-flex; align-items: center; gap: var(--cds-spacing-02); }
+.oh-flow .cds--tag { margin: 0; font-family: var(--cds-code-01-font-family, "IBM Plex Mono", monospace); }
+
+/* Terminal: a tile with a title bar. */
+.oh-terminal { padding: 0; border: 1px solid var(--cds-border-subtle-01); }
+.oh-terminal__bar { display: flex; align-items: center; gap: var(--cds-spacing-02); padding: var(--cds-spacing-04) var(--cds-spacing-05); border-block-end: 1px solid var(--cds-border-subtle-01); }
+.oh-terminal__bar span { inline-size: 0.5625rem; block-size: 0.5625rem; border: 1px solid var(--cds-border-strong-01); }
+.oh-terminal__bar em { margin-inline-start: auto; font-style: normal; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cds-text-secondary); }
+.oh-code { margin: 0; padding: var(--cds-spacing-05) var(--cds-spacing-06); overflow-x: auto; white-space: pre; }
+.oh-split .cds--tile:has(> .oh-code) { padding: 0; border: 1px solid var(--cds-border-subtle-01); }
+.oh-dim { color: var(--cds-text-secondary); }
+.oh-str { font-weight: 600; }
+
+/* Compatibility strip: labels in one column, values after them. */
+.oh-strip {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--cds-spacing-03) var(--cds-spacing-06); align-items: baseline;
+  padding-block: var(--cds-spacing-05);
+  border-block: 1px solid var(--cds-border-subtle-01); color: var(--cds-text-secondary);
+}
+.oh-strip p { display: contents; }
+.oh-strip strong { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; color: var(--cds-text-primary); }
+@media (max-width: 35rem) {
+  .oh-strip { grid-template-columns: minmax(0, 1fr); gap: var(--cds-spacing-01); }
+  .oh-strip strong { margin-block-start: var(--cds-spacing-03); }
+  .oh-strip p:first-child strong { margin-block-start: 0; }
+}
+
+/* Bands: one per section. */
+.oh-band { padding-block-start: clamp(3.5rem, 8vw, 6rem); row-gap: var(--cds-spacing-08); }
+.oh-cards { list-style: none; padding: 0; margin: 0; gap: var(--cds-spacing-05); }
+/* Carbon spaces subgrid columns with margins; the gap above does it instead,
+   so the tiles line up with the section heading. */
+.oh-cards > li { margin-inline: 0; }
+.oh-card { block-size: 100%; display: flex; flex-direction: column; gap: var(--cds-spacing-03); border: 1px solid var(--cds-border-subtle-01); }
+.oh-card p, .oh-features p { color: var(--cds-text-secondary); }
+.oh-num { color: var(--cds-text-helper); }
+
+.oh-features { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cds-spacing-07) var(--cds-spacing-08); }
+.oh-features li { display: flex; flex-direction: column; gap: var(--cds-spacing-03); border-block-start: 2px solid var(--cds-text-primary); padding-block-start: var(--cds-spacing-05); }
+@media (max-width: 66rem) { .oh-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 42rem) { .oh-features { grid-template-columns: minmax(0, 1fr); } }
+
+.oh-split { align-items: center; }
+.oh-roadmap { margin-block-start: var(--cds-spacing-09); border: 1px solid var(--cds-border-subtle-01); }
+.oh-roadmap .oh-eyebrow { color: var(--cds-text-primary); margin-block-end: var(--cds-spacing-04) !important; }
+
+/* The big wordmark above the footer, fading into the page. */
+.oh-wordmark {
+  margin-block-start: var(--cds-spacing-12); font-weight: 600; letter-spacing: -0.05em; line-height: 0.8;
+  font-size: clamp(2.6rem, 14vw, 13rem); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-align: center;
+  background: linear-gradient(180deg, var(--cds-layer-accent-01) 10%, transparent 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none;
+}
+
+/* ----------------------------------------------------------------- footer */
+
+.oh-footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-spacing-05);
+  padding: var(--cds-spacing-06) clamp(1rem, 3vw, 2rem);
+  border-block-start: 1px solid var(--cds-border-subtle-01);
+}
+.oh-footer p { margin: 0; color: var(--cds-text-secondary); }
+.oh-footer__brand { display: inline-flex; align-items: center; gap: var(--cds-spacing-03); color: var(--cds-text-primary); text-decoration: none; }
+.oh-footer__nav { display: flex; flex-wrap: wrap; gap: var(--cds-spacing-06); }
