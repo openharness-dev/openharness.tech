@@ -1,23 +1,25 @@
-import { Button, Column, Content, Grid, Stack } from "@carbon/react";
-import { SiteHeader } from "@/components/site-header";
+import Link from "next/link";
+import { Brand } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function NotFound() {
   return (
     <>
-      <SiteHeader />
-      <Content id="main">
-        <Grid>
-          <Column sm={4} md={8} lg={10}>
-            <Stack gap={6}>
-              <p className="cds--type-label-02">404</p>
-              <h1 className="cds--type-fluid-heading-05">This page doesn&apos;t exist</h1>
-              <div>
-                <Button href="/">Back to the home page</Button>
-              </div>
-            </Stack>
-          </Column>
-        </Grid>
-      </Content>
+      <header className="topbar">
+        <Brand />
+        <nav className="topbar-nav" aria-label="Main">
+          <ThemeToggle />
+        </nav>
+      </header>
+      <main className="band" id="main">
+        <p className="eyebrow">404</p>
+        <h1 className="band-title">This page doesn&apos;t exist</h1>
+        <div className="hero-ctas">
+          <Link className="btn" href="/">
+            Back to the home page
+          </Link>
+        </div>
+      </main>
     </>
   );
 }
