@@ -8,5 +8,13 @@
   "assets": { "directory": "./out", "not_found_handling": "404-page" },
   // Takes effect only while the openharness.tech DNS record is "Proxied".
   // Set it back to "DNS only" to return to the server behind that record.
-  "routes": [{ "pattern": "openharness.tech/*", "zone_name": "openharness.tech" }]
+  "routes": [{ "pattern": "openharness.tech/*", "zone_name": "openharness.tech" }],
+  // `wrangler deploy --env staging` (from the staging branch): a separate
+  // Worker on workers.dev, no custom domain.
+  "env": {
+    "staging": {
+      "name": "openharness-site-staging",
+      "workers_dev": true
+    }
+  }
 }
