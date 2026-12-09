@@ -1,10 +1,29 @@
-import { ThemeToggle } from "@/components/theme-toggle";
+import {
+  Button,
+  ButtonSet,
+  Column,
+  Content,
+  Grid,
+  ListItem,
+  Stack,
+  StructuredListBody,
+  StructuredListCell,
+  StructuredListRow,
+  StructuredListWrapper,
+  Tile,
+  UnorderedList,
+} from "@carbon/react";
+import { ArrowUpRight, ChevronRight } from "@carbon/icons-react";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { APP_URL, GITHUB_URL as GITHUB } from "@/config";
-import { Brand } from "@/components/brand";
-import { Button } from "@carbon/react";
 
-// The landing page. Every link into the product is absolute: the app lives
-// on its own domain (app.openharness.tech).
+// The landing page, built from Carbon (IBM's design system) as it ships:
+// UI shell header, Grid, Stack, Tile, StructuredList, code snippet and
+// accordion markup, and Carbon's type classes. It is rendered to plain HTML
+// at build time and ships no React runtime (see scripts/csp.mjs), so nothing
+// here can rely on client-side JavaScript. Every link into the product is
+// absolute: the app lives on its own domain (app.openharness.tech).
 
 const components: { title: string; summary: string }[] = [
   { title: "Identity & API", summary: "Name the agent and shape the OpenAI-compatible endpoint it serves." },
@@ -84,251 +103,309 @@ const faqs = [
   },
 ];
 
+
+// A Tile that is itself a grid item, so the tiles in a row share a height.
+const span4 = "cds--sm:col-span-4 cds--md:col-span-4 cds--lg:col-span-4";
+
+const terminal = `$ DEEPSEEK_API_KEY=… ./research-agent
+listening on 127.0.0.1:8080/v1
+
+$ curl localhost:8080/v1/chat/completions \\
+    -d '{"model":"research-agent",
+         "messages":[{"role":"user",
+         "content":"Compare 3 vector DBs"}]}'
+
+{"choices":[{"message":{
+  "content":"I checked 6 sources…"`;
+
+const python = `from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://localhost:8080/v1",
+    api_key="your-agent-key",
+)
+
+reply = client.chat.completions.create(
+    model="research-agent",
+    messages=[{"role": "user",
+               "content": "Summarize this week's PRs"}],
+    stream=True,
+)`;
+
+// Carbon's multi-line code snippet, without the copy button (it needs JS).
+function Snippet({ label, code }: { label: string; code: string }) {
+  return (
+    <div className="cds--snippet cds--snippet--multi cds--snippet--no-copy">
+      <div className="cds--snippet-container" role="region" aria-label={label} tabIndex={0}>
+        <pre>
+          <code>{code}</code>
+        </pre>
+      </div>
+    </div>
+  );
+}
+
+function SectionHead({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: React.ReactNode }) {
+  return (
+    <Grid>
+      <Column sm={4} md={8} lg={10}>
+        <Stack gap={5}>
+          {eyebrow ? <p className="cds--type-label-02">{eyebrow}</p> : null}
+          <h2 className="cds--type-fluid-heading-05">
+            {title}
+          </h2>
+          {children ? <p className="cds--type-body-02">{children}</p> : null}
+        </Stack>
+      </Column>
+    </Grid>
+  );
+}
+
+function StartBuilding({ href }: { href: string }) {
+  return (
+    <Button href={href}>
+      Start building
+      <ArrowUpRight size={16} className="cds--btn__icon" aria-hidden="true" />
+    </Button>
+  );
+}
+
 export default function Home() {
   const app = APP_URL;
   return (
     <>
-      <header className="topbar">
-        <Brand />
-        <nav className="topbar-nav" aria-label="Main">
-          <a className="hide-sm" href="#how">
-            How it works
-          </a>
-          <a className="hide-sm" href="#components">
-            Components
-          </a>
-          <a className="hide-sm" href="#faq">
-            FAQ
-          </a>
-          <a className="hide-sm" href={GITHUB} rel="noreferrer">
-            GitHub
-          </a>
-          <a href={`${app}/sign-in`}>Sign in</a>
-          <Button href={`${app}/sign-up`} size="sm">
-            Start building
-          </Button>
-          <ThemeToggle />
-        </nav>
-      </header>
+      <SiteHeader
+        nav={[
+          { href: "#how", label: "How it works" },
+          { href: "#components", label: "Components" },
+          { href: "#faq", label: "FAQ" },
+          { href: GITHUB, label: "GitHub", rel: "noreferrer" },
+          { href: `${app}/sign-in`, label: "Sign in" },
+        ]}
+        cta={{ href: `${app}/sign-up`, label: "Start building" }}
+      />
 
-      <main className="landing" id="main">
-        {/* ------------------------------------------------------------ hero */}
-        <section className="start">
-          <div className="hero">
-            <div>
-              <p className="eyebrow">Agent harness builder</p>
-              <h1 className="hero-title">
-                Every component of the harness is <em>yours</em>.
-              </h1>
-              <p className="hero-sub">
-                Pick the model, write the prompt, wire up tools, skills, memory, the loop, sub-agents, permissions,
-                guardrails and hooks. Test it here, then ship it as one binary with an OpenAI-compatible API, or deploy it
-                into your own AWS, Google Cloud or Azure account.
+      <Content id="main">
+        <Stack gap={12}>
+          {/* ---------------------------------------------------------- hero */}
+          <Grid as="section" withRowGap>
+            <Column sm={4} md={8} lg={9}>
+              <Stack gap={6}>
+                <p className="cds--type-label-02">Agent harness builder</p>
+                <h1 className="cds--type-fluid-display-02">
+                  Every component of the harness is <em>yours</em>.
+                </h1>
+                <p className="cds--type-body-02">
+                  Pick the model, write the prompt, wire up tools, skills, memory, the loop, sub-agents, permissions,
+                  guardrails and hooks. Test it here, then ship it as one binary with an OpenAI-compatible API, or deploy
+                  it into your own AWS, Google Cloud or Azure account.
+                </p>
+                <ButtonSet>
+                  <StartBuilding href={`${app}/sign-up`} />
+                  <Button kind="tertiary" href={`${app}/sign-in`}>
+                    Sign in
+                  </Button>
+                </ButtonSet>
+                <p className="cds--type-helper-text-01">Free account. From blank spec to running agent in minutes.</p>
+              </Stack>
+            </Column>
+            <Column sm={4} md={8} lg={7}>
+              <Stack gap={3}>
+                <p className="cds--type-label-01">terminal</p>
+                <Snippet label="Running a downloaded agent" code={terminal} />
+              </Stack>
+            </Column>
+            <Column sm={4} md={8} lg={16}>
+              <p className="cds--type-code-01" aria-hidden="true">
+                spec.json → go build → ./agent → POST /v1/chat/completions
               </p>
-              <div className="hero-ctas">
-                <Button className="cta" href={`${app}/sign-up`}>
-                  <span>Start building</span>
-                  <span className="cta-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Button>
-                <Button kind="tertiary" href={`${app}/sign-in`}>
-                  Sign in
-                </Button>
-              </div>
-              <p className="hero-note">Free account. From blank spec to running agent in minutes.</p>
-            </div>
-            <div className="card terminal" aria-label="Running a downloaded agent">
-              <div className="terminal-bar">
-                <span />
-                <span />
-                <span />
-                <em>terminal</em>
-              </div>
-              <pre>
-                <code>
-                  <span className="t-dim">$</span> DEEPSEEK_API_KEY=… ./research-agent{"\n"}
-                  <span className="t-dim">listening on 127.0.0.1:8080/v1</span>
-                  {"\n\n"}
-                  <span className="t-dim">$</span> curl localhost:8080/v1/chat/completions \{"\n"}
-                  {"    "}-d &apos;{"{"}&quot;model&quot;:&quot;research-agent&quot;,{"\n"}
-                  {"         "}&quot;messages&quot;:[{"{"}&quot;role&quot;:&quot;user&quot;,{"\n"}
-                  {"         "}&quot;content&quot;:&quot;Compare 3 vector DBs&quot;{"}"}]{"}"}&apos;{"\n\n"}
-                  <span className="t-dim">{"{"}&quot;choices&quot;:[{"{"}&quot;message&quot;:{"{"}</span>
-                  {"\n"}
-                  <span className="t-dim">{"  "}&quot;content&quot;:&quot;I checked 6 sources…&quot;</span>
-                </code>
-              </pre>
-            </div>
-          </div>
-          <div className="hero-flow" aria-hidden="true">
-            <span>spec.json</span>→<span>go build</span>→<span>./agent</span>→<span>POST /v1/chat/completions</span>
-          </div>
-        </section>
+            </Column>
+          </Grid>
 
-        {/* ---------------------------------------------------------- strip */}
-        <section className="strip" aria-label="Compatibility">
-          <p>
-            <strong>Models:</strong> OpenAI · Anthropic · DeepSeek · OpenRouter · Ollama · vLLM · any OpenAI-compatible
-            API
-          </p>
-          <p>
-            <strong>Runs on:</strong> macOS · Linux · Windows · Docker, on Intel and ARM
-          </p>
-          <p>
-            <strong>Deploys to:</strong> AWS · Google Cloud · Azure, in your own account
-          </p>
-        </section>
+          {/* --------------------------------------------------------- strip */}
+          <Grid as="section" aria-label="Compatibility">
+            <Column sm={4} md={8} lg={16}>
+              <StructuredListWrapper isCondensed aria-label="Compatibility">
+                <StructuredListBody>
+                  <StructuredListRow>
+                    <StructuredListCell noWrap>Models:</StructuredListCell>
+                    <StructuredListCell>
+                      OpenAI · Anthropic · DeepSeek · OpenRouter · Ollama · vLLM · any OpenAI-compatible API
+                    </StructuredListCell>
+                  </StructuredListRow>
+                  <StructuredListRow>
+                    <StructuredListCell noWrap>Runs on:</StructuredListCell>
+                    <StructuredListCell>macOS · Linux · Windows · Docker, on Intel and ARM</StructuredListCell>
+                  </StructuredListRow>
+                  <StructuredListRow>
+                    <StructuredListCell noWrap>Deploys to:</StructuredListCell>
+                    <StructuredListCell>AWS · Google Cloud · Azure, in your own account</StructuredListCell>
+                  </StructuredListRow>
+                </StructuredListBody>
+              </StructuredListWrapper>
+            </Column>
+          </Grid>
 
-        {/* ---------------------------------------------------- how it works */}
-        <section className="band" id="how">
-          <p className="eyebrow">How it works</p>
-          <h2 className="band-title">From idea to endpoint in four steps</h2>
-          <ol className="steps">
-            {steps.map((s) => (
-              <li key={s.n} className="card step">
-                <span className="num">{s.n}</span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+          {/* -------------------------------------------------- how it works */}
+          <Stack as="section" id="how" gap={7}>
+            <SectionHead eyebrow="How it works" title="From idea to endpoint in four steps" />
+            <Grid withRowGap>
+              {steps.map((s) => (
+                <Tile key={s.n} className={span4}>
+                  <Stack gap={4}>
+                    <p className="cds--type-code-02">{s.n}</p>
+                    <h3 className="cds--type-heading-03">{s.title}</h3>
+                    <p className="cds--type-body-01">{s.body}</p>
+                  </Stack>
+                </Tile>
+              ))}
+            </Grid>
+          </Stack>
 
-        {/* ------------------------------------------------------ components */}
-        <section className="band" id="components">
-          <p className="eyebrow">The anatomy of an agent</p>
-          <h2 className="band-title">14 components. All of them editable.</h2>
-          <p className="band-sub">
-            Most agent frameworks make these decisions for you. OpenHarness turns each one into a setting, and explains
-            the trade-off as you go.
-          </p>
-          <ol className="component-grid">
-            {components.map((c, i) => (
-              <li key={c.title} className="card component">
-                <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{c.title}</h3>
-                <p>{c.summary}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+          {/* ---------------------------------------------------- components */}
+          <Stack as="section" id="components" gap={7}>
+            <SectionHead eyebrow="The anatomy of an agent" title="14 components. All of them editable.">
+              Most agent frameworks make these decisions for you. OpenHarness turns each one into a setting, and explains
+              the trade-off as you go.
+            </SectionHead>
+            <Grid withRowGap>
+              {components.map((c, i) => (
+                <Tile key={c.title} className={span4}>
+                  <Stack gap={4}>
+                    <p className="cds--type-code-02">{String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="cds--type-heading-02">{c.title}</h3>
+                    <p className="cds--type-body-01">{c.summary}</p>
+                  </Stack>
+                </Tile>
+              ))}
+            </Grid>
+          </Stack>
 
-        {/* -------------------------------------------------------- features */}
-        <section className="band" id="features">
-          <p className="eyebrow">What you download</p>
-          <h2 className="band-title">A real service, not a notebook</h2>
-          <div className="feature-grid">
-            {features.map((f) => (
-              <div key={f.title} className="feature">
-                <h3>{f.title}</h3>
-                <p>{f.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+          {/* ------------------------------------------------------ features */}
+          <Stack as="section" id="features" gap={7}>
+            <SectionHead eyebrow="What you download" title="A real service, not a notebook" />
+            <Grid withRowGap>
+              {features.map((f) => (
+                <Column key={f.title} sm={4} md={4} lg={5}>
+                  <Stack gap={3}>
+                    <h3 className="cds--type-heading-03">{f.title}</h3>
+                    <p className="cds--type-body-01">{f.body}</p>
+                  </Stack>
+                </Column>
+              ))}
+            </Grid>
+          </Stack>
 
-        {/* ------------------------------------------------------------ code */}
-        <section className="band split">
-          <div>
-            <p className="eyebrow">Drop-in</p>
-            <h2 className="band-title">Use it like OpenAI</h2>
-            <p className="band-sub">
-              Change the base URL and keep your code. Streaming, tool calls and multi-turn sessions work through the same
-              API your app already speaks.
-            </p>
-          </div>
-          <pre className="card code">
-            <code>
-              <span className="t-dim">from</span> openai <span className="t-dim">import</span> OpenAI{"\n\n"}
-              client = OpenAI({"\n"}
-              {"    "}base_url=<span className="t-str">&quot;http://localhost:8080/v1&quot;</span>,{"\n"}
-              {"    "}api_key=<span className="t-str">&quot;your-agent-key&quot;</span>,{"\n"}){"\n\n"}
-              reply = client.chat.completions.create({"\n"}
-              {"    "}model=<span className="t-str">&quot;research-agent&quot;</span>,{"\n"}
-              {"    "}messages=[{"{"}
-              <span className="t-str">&quot;role&quot;</span>: <span className="t-str">&quot;user&quot;</span>,{"\n"}
-              {"               "}<span className="t-str">&quot;content&quot;</span>: <span className="t-str">&quot;Summarize this week&apos;s PRs&quot;</span>
-              {"}"}],{"\n"}
-              {"    "}stream=<span className="t-dim">True</span>,{"\n"})
-            </code>
-          </pre>
-        </section>
+          {/* ---------------------------------------------------------- code */}
+          <Grid as="section" withRowGap>
+            <Column sm={4} md={8} lg={6}>
+              <Stack gap={5}>
+                <p className="cds--type-label-02">Drop-in</p>
+                <h2 className="cds--type-fluid-heading-05">Use it like OpenAI</h2>
+                <p className="cds--type-body-02">
+                  Change the base URL and keep your code. Streaming, tool calls and multi-turn sessions work through the
+                  same API your app already speaks.
+                </p>
+              </Stack>
+            </Column>
+            <Column sm={4} md={8} lg={10}>
+              <Snippet label="Calling the agent with the OpenAI Python SDK" code={python} />
+            </Column>
+          </Grid>
 
-        {/* ----------------------------------------------------------- teams */}
-        <section className="band" id="teams">
-          <p className="eyebrow">For teams</p>
-          <h2 className="band-title">Build agents together</h2>
-          <div className="feature-grid">
-            <div className="feature">
-              <h3>Organizations and roles</h3>
-              <p>Invite teammates as owners, admins, developers, viewers or billing contacts. Every role is enforced on the server.</p>
-            </div>
-            <div className="feature">
-              <h3>Audit log</h3>
-              <p>Who invited whom, who changed a role, who renamed what. Append-only, kept even after an org is deleted.</p>
-            </div>
-            <div className="feature">
-              <h3>Secure accounts</h3>
-              <p>Email verification, two-factor codes, passkeys, GitHub and Google sign-in, and a list of every signed-in device.</p>
-            </div>
-          </div>
-          <div className="card roadmap">
-            <h3>On the roadmap</h3>
-            <ul>
-              <li>Google Cloud and Azure deploys, joining AWS</li>
-              <li>Autoscaling and one-click rollbacks for deployed agents</li>
-              <li>Signed binaries, a CLI and a public API</li>
-            </ul>
-          </div>
-        </section>
+          {/* --------------------------------------------------------- teams */}
+          <Stack as="section" id="teams" gap={7}>
+            <SectionHead eyebrow="For teams" title="Build agents together" />
+            <Grid withRowGap>
+              <Column sm={4} md={4} lg={5}>
+                <Stack gap={3}>
+                  <h3 className="cds--type-heading-03">Organizations and roles</h3>
+                  <p className="cds--type-body-01">
+                    Invite teammates as owners, admins, developers, viewers or billing contacts. Every role is enforced
+                    on the server.
+                  </p>
+                </Stack>
+              </Column>
+              <Column sm={4} md={4} lg={5}>
+                <Stack gap={3}>
+                  <h3 className="cds--type-heading-03">Audit log</h3>
+                  <p className="cds--type-body-01">
+                    Who invited whom, who changed a role, who renamed what. Append-only, kept even after an org is
+                    deleted.
+                  </p>
+                </Stack>
+              </Column>
+              <Column sm={4} md={4} lg={5}>
+                <Stack gap={3}>
+                  <h3 className="cds--type-heading-03">Secure accounts</h3>
+                  <p className="cds--type-body-01">
+                    Email verification, two-factor codes, passkeys, GitHub and Google sign-in, and a list of every
+                    signed-in device.
+                  </p>
+                </Stack>
+              </Column>
+              <Tile className="cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-16">
+                <Stack gap={5}>
+                  <h3 className="cds--type-heading-03">On the roadmap</h3>
+                  <UnorderedList>
+                    <ListItem>Google Cloud and Azure deploys, joining AWS</ListItem>
+                    <ListItem>Autoscaling and one-click rollbacks for deployed agents</ListItem>
+                    <ListItem>Signed binaries, a CLI and a public API</ListItem>
+                  </UnorderedList>
+                </Stack>
+              </Tile>
+            </Grid>
+          </Stack>
 
-        {/* ------------------------------------------------------------- faq */}
-        <section className="band" id="faq">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="band-title">Questions</h2>
-          <div className="faq">
-            {faqs.map((f) => (
-              <details key={f.q} className="card">
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+          {/* ----------------------------------------------------------- faq */}
+          <Stack as="section" id="faq" gap={7}>
+            <SectionHead eyebrow="FAQ" title="Questions" />
+            <Grid>
+              <Column sm={4} md={8} lg={12}>
+                {/* Carbon's accordion markup on <details>, so it opens without JavaScript. */}
+                <div className="cds--accordion cds--accordion--end">
+                  {faqs.map((f) => (
+                    <details key={f.q} className="cds--accordion__item">
+                      <summary className="cds--accordion__heading">
+                        <ChevronRight className="cds--accordion__arrow" aria-hidden="true" />
+                        <span className="cds--accordion__title">{f.q}</span>
+                      </summary>
+                      <div className="cds--accordion__wrapper">
+                        <div className="cds--accordion__content">
+                          <p>{f.a}</p>
+                        </div>
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </Column>
+            </Grid>
+          </Stack>
 
-        {/* ------------------------------------------------------- final cta */}
-        <section className="band final">
-          <h2 className="band-title">Build your agent. Own every part of it.</h2>
-          <div className="hero-ctas">
-            <Button className="cta" href={`${app}/sign-up`}>
-              <span>Start building</span>
-              <span className="cta-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </Button>
-            <Button kind="tertiary" href={GITHUB} rel="noreferrer">
-              View on GitHub
-            </Button>
-          </div>
-        </section>
+          {/* ----------------------------------------------------- final cta */}
+          <Grid as="section">
+            <Column sm={4} md={8} lg={10}>
+              <Stack gap={7}>
+                <h2 className="cds--type-fluid-heading-05">Build your agent. Own every part of it.</h2>
+                <ButtonSet>
+                  <StartBuilding href={`${app}/sign-up`} />
+                  <Button kind="tertiary" href={GITHUB} rel="noreferrer">
+                    View on GitHub
+                  </Button>
+                </ButtonSet>
+              </Stack>
+            </Column>
+          </Grid>
+        </Stack>
+      </Content>
 
-        <div className="hero-mark" aria-hidden="true">
-          OpenHarness
-        </div>
-      </main>
-
-      <footer className="footer">
-        <Brand />
-        <nav aria-label="Footer">
-          <a href={`${app}/sign-in`}>Sign in</a>
-          <a href={`${app}/sign-up`}>Create account</a>
-          <a href={GITHUB} rel="noreferrer">
-            GitHub
-          </a>
-        </nav>
-        <p className="muted">© 2026 OpenHarness</p>
-      </footer>
+      <SiteFooter
+        links={[
+          { href: `${app}/sign-in`, label: "Sign in" },
+          { href: `${app}/sign-up`, label: "Create account" },
+          { href: GITHUB, label: "GitHub", rel: "noreferrer" },
+        ]}
+      />
     </>
   );
 }
