@@ -85,7 +85,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
 
-  # The staging branch deploys to a separate Worker on workers.dev, linked
+  # The staging branch deploys to a separate Worker on staging.openharness.tech, linked
   # to the staging app, not indexed and without analytics.
   cloudflare-staging:
     name: Deploy to Cloudflare (staging)
@@ -94,7 +94,7 @@ jobs:
     if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request' && vars.CLOUDFLARE_ACCOUNT_ID != ''
     concurrency: cloudflare-staging
     env:
-      SITE_URL: https://openharness-site-staging.prakhargurunani.workers.dev
+      SITE_URL: https://staging.openharness.tech
       APP_URL: https://app.staging.openharness.tech
       SITE_ENV: staging
     steps:
