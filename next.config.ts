@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   poweredByHeader: false,
   turbopack: { root: process.cwd() },
+  // Carbon's Sass: its own deprecation warnings are not ours to fix.
+  sassOptions: { quietDeps: true, silenceDeprecations: ["import", "global-builtin"] },
 };
 
 export default nextConfig;

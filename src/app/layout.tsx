@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GA_ID, SITE_URL, STAGING } from "@/config";
 import { Inter } from "next/font/google";
+import "@/styles/carbon.scss";
 import "./globals.css";
 
 // Inter, downloaded at build time and served from this site.

@@ -1,6 +1,7 @@
 import { ThemeToggle } from "@/components/theme-toggle";
 import { APP_URL, GITHUB_URL as GITHUB } from "@/config";
 import { Brand } from "@/components/brand";
+import { Button } from "@carbon/react";
 
 // The landing page. Every link into the product is absolute: the app lives
 // on its own domain (app.openharness.tech).
@@ -103,9 +104,9 @@ export default function Home() {
             GitHub
           </a>
           <a href={`${app}/sign-in`}>Sign in</a>
-          <a className="btn small" href={`${app}/sign-up`}>
+          <Button href={`${app}/sign-up`} size="sm">
             Start building
-          </a>
+          </Button>
           <ThemeToggle />
         </nav>
       </header>
@@ -125,15 +126,15 @@ export default function Home() {
                 into your own AWS, Google Cloud or Azure account.
               </p>
               <div className="hero-ctas">
-                <a className="cta" href={`${app}/sign-up`}>
+                <Button className="cta" href={`${app}/sign-up`}>
                   <span>Start building</span>
                   <span className="cta-arrow" aria-hidden="true">
                     ↗
                   </span>
-                </a>
-                <a className="btn secondary" href={`${app}/sign-in`}>
+                </Button>
+                <Button kind="tertiary" href={`${app}/sign-in`}>
                   Sign in
-                </a>
+                </Button>
               </div>
               <p className="hero-note">Free account. From blank spec to running agent in minutes.</p>
             </div>
@@ -300,15 +301,15 @@ export default function Home() {
         <section className="band final">
           <h2 className="band-title">Build your agent. Own every part of it.</h2>
           <div className="hero-ctas">
-            <a className="cta" href={`${app}/sign-up`}>
+            <Button className="cta" href={`${app}/sign-up`}>
               <span>Start building</span>
               <span className="cta-arrow" aria-hidden="true">
                 ↗
               </span>
-            </a>
-            <a className="btn secondary" href={GITHUB} rel="noreferrer">
+            </Button>
+            <Button kind="tertiary" href={GITHUB} rel="noreferrer">
               View on GitHub
-            </a>
+            </Button>
           </div>
         </section>
 
