@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { GA_ID, SITE_URL } from "@/config";
+import { Inter } from "next/font/google";
 import "./globals.css";
+
+// Inter, downloaded at build time and served from this site.
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
 const title = "OpenHarness: build your own AI agent";
 const description =
@@ -36,7 +40,7 @@ const THEME_BOOT =
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // data-theme is set before hydration by the script below.
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         {/* Apply a saved theme before first paint (no flash of the other one).
             Hashed into the CSP by scripts/csp.mjs. */}
