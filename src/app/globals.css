@@ -1,5 +1,5 @@
 /* OpenHarness monochrome industrial theme, in the app's colours (Carbon's
-   White and Gray 100) and typeface (IBM Plex): a
+   White and a pitch-black Gray 100) and typeface (IBM Plex): a
    page on a hairline grid, black ink, square corners with bold corner
    brackets. Dark mode inverts it. */
 
@@ -27,16 +27,16 @@
    (data-theme on <html>, set before first paint from localStorage). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #161616;
-    --surface: #262626;
-    --surface-2: #333333;
-    --border: #393939;
-    --border-strong: #6f6f6f;
+    --bg: #000000;
+    --surface: #161616;
+    --surface-2: #262626;
+    --border: #262626;
+    --border-strong: #525252;
     --text: #f4f4f4;
     --text-2: #c6c6c6;
     --muted: #a8a8a8;
     --accent: #f4f4f4;
-    --on-accent: #161616;
+    --on-accent: #000000;
     --grid: rgb(255 255 255 / 0.045);
     --mark: rgb(255 255 255 / 0.1);
     color-scheme: dark;
@@ -44,16 +44,16 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #161616;
-  --surface: #262626;
-  --surface-2: #333333;
-  --border: #393939;
-  --border-strong: #6f6f6f;
+  --bg: #000000;
+  --surface: #161616;
+  --surface-2: #262626;
+  --border: #262626;
+  --border-strong: #525252;
   --text: #f4f4f4;
   --text-2: #c6c6c6;
   --muted: #a8a8a8;
   --accent: #f4f4f4;
-  --on-accent: #161616;
+  --on-accent: #000000;
   --grid: rgb(255 255 255 / 0.045);
   --mark: rgb(255 255 255 / 0.1);
   color-scheme: dark;
