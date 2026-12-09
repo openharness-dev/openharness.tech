@@ -88,12 +88,11 @@ $oh-g100: map.merge(
 // Only the components the site renders.
 @use '@carbon/react/scss/components/accordion';
 @use '@carbon/react/scss/components/button';
-@use '@carbon/react/scss/components/code-snippet';
 @use '@carbon/react/scss/components/link';
 @use '@carbon/react/scss/components/list';
 @use '@carbon/react/scss/components/stack';
-@use '@carbon/react/scss/components/structured-list';
 @use '@carbon/react/scss/components/tile';
+@use '@carbon/react/scss/components/tag';
 @use '@carbon/react/scss/components/ui-shell';
 
 // Carbon's type classes (.cds--type-heading-05 etc.).
@@ -164,14 +163,9 @@ summary.cds--accordion__heading {
   }
 }
 
-// Carbon stacks a ButtonSet and folds the header into a menu with JavaScript;
-// on small screens stack the buttons and drop the header's call to action
-// (the hero repeats it).
+// Carbon stacks a ButtonSet with JavaScript; on small screens stack it in CSS.
 @include bp.breakpoint-down(md) {
   .cds--btn-set {
     flex-direction: column;
-  }
-  .cds--header__global > .cds--btn {
-    display: none;
   }
 }

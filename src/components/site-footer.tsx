@@ -1,33 +1,27 @@
-// The site footer: a Gray 100 band on Carbon's grid, like the header.
-import { Column, Grid, Link, Stack, Theme } from "@carbon/react";
+// The site footer, as on the original site: the mark and name, a row of
+// links and the copyright on one line above a hairline.
+import NextLink from "next/link";
+import { Link } from "@carbon/react";
+import { OpenHarnessMark } from "@/components/brand";
 import type { NavLink } from "@/components/site-header";
 
 export function SiteFooter({ links = [] }: { links?: NavLink[] }) {
   return (
-    <Theme theme="g100" as="footer" className="site-footer">
-      <Grid withRowGap>
-        <Column sm={4} md={2} lg={4}>
-          <Link href="/" className="cds--type-heading-03">
-            OpenHarness
-          </Link>
-        </Column>
-        {links.length ? (
-          <Column sm={4} md={4} lg={8}>
-            <nav aria-label="Footer">
-              <Stack orientation="horizontal" gap={7}>
-                {links.map((l) => (
-                  <Link key={l.label} href={l.href} rel={l.rel}>
-                    {l.label}
-                  </Link>
-                ))}
-              </Stack>
-            </nav>
-          </Column>
-        ) : null}
-        <Column sm={4} md={2} lg={4}>
-          <p className="cds--type-label-01">© 2026 OpenHarness</p>
-        </Column>
-      </Grid>
-    </Theme>
+    <footer className="oh-footer">
+      <NextLink href="/" className="oh-footer__brand cds--type-heading-compact-02" aria-label="OpenHarness home">
+        <OpenHarnessMark size={22} />
+        <span>OpenHarness</span>
+      </NextLink>
+      {links.length ? (
+        <nav aria-label="Footer" className="oh-footer__nav">
+          {links.map((l) => (
+            <Link key={l.label} href={l.href} rel={l.rel}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+      ) : null}
+      <p className="cds--type-label-01">© 2026 OpenHarness</p>
+    </footer>
   );
 }
