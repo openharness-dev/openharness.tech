@@ -4,7 +4,7 @@ import "./globals.css";
 
 const title = "OpenHarness: build your own AI agent";
 const description =
-  "Customize every part of an AI agent's harness (model, prompt, tools, memory, loop, guardrails and more), test it live, then ship it as one binary with an OpenAI-compatible API or deploy it to your own AWS account.";
+  "Customize every part of an AI agent's harness (model, prompt, tools, memory, loop, guardrails and more), test it live, then ship it as one binary with an OpenAI-compatible API or deploy it to your own AWS, Google Cloud or Azure account.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

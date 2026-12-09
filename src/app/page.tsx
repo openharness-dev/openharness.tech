@@ -26,7 +26,7 @@ const steps = [
   { n: "01", title: "Start from a preset", body: "Minimal proxy, research assistant, coding agent or support agent, or a blank spec." },
   { n: "02", title: "Shape every component", body: "Walk through all 14 parts of the harness. Each step explains what it does and why." },
   { n: "03", title: "Test it live", body: "Chat with your agent in the browser, with tool calls and traces, before you ship anything." },
-  { n: "04", title: "Ship it", body: "Download one binary for macOS, Linux or Windows, or deploy to your own AWS account with an HTTPS endpoint and API keys." },
+  { n: "04", title: "Ship it", body: "Download one binary for macOS, Linux or Windows, or deploy to your own AWS, Google Cloud or Azure account with an HTTPS endpoint and API keys." },
 ];
 
 const features = [
@@ -79,7 +79,7 @@ const faqs = [
   },
   {
     q: "Can I deploy it to my cloud from here?",
-    a: "Yes, to AWS today. Connect your account with one CloudFormation stack (no AWS keys leave your hands), point an environment at a version and deploy. The agent runs in your account behind an HTTPS endpoint, with API keys and usage managed from OpenHarness. Google Cloud and Azure are next.",
+    a: "Yes, into your own AWS, Google Cloud or Azure account. AWS is live today: connect it with one CloudFormation stack (no AWS keys leave your hands), point an environment at a version and deploy. The agent runs in your account behind an HTTPS endpoint, with API keys and usage managed from OpenHarness. Google Cloud and Azure are coming soon, with the same keyless setup.",
   },
 ];
 
@@ -122,7 +122,7 @@ export default function Home() {
               <p className="hero-sub">
                 Pick the model, write the prompt, wire up tools, skills, memory, the loop, sub-agents, permissions,
                 guardrails and hooks. Test it here, then ship it as one binary with an OpenAI-compatible API, or deploy it
-                straight into your own AWS account.
+                into your own AWS, Google Cloud or Azure account.
               </p>
               <div className="hero-ctas">
                 <a className="cta" href={`${app}/sign-up`}>
@@ -173,6 +173,9 @@ export default function Home() {
           </p>
           <p>
             <strong>Runs on:</strong> macOS · Linux · Windows · Docker, on Intel and ARM
+          </p>
+          <p>
+            <strong>Deploys to:</strong> AWS · Google Cloud · Azure, in your own account
           </p>
         </section>
 
@@ -272,7 +275,7 @@ export default function Home() {
           <div className="card roadmap">
             <h3>On the roadmap</h3>
             <ul>
-              <li>Deploys to Google Cloud and Azure, alongside AWS</li>
+              <li>Google Cloud and Azure deploys, joining AWS</li>
               <li>Autoscaling and one-click rollbacks for deployed agents</li>
               <li>Signed binaries, a CLI and a public API</li>
             </ul>
