@@ -133,10 +133,16 @@ a { color: inherit; }
 .strip {
   max-width: 1180px; margin: 2.5rem auto 0; padding: 1rem clamp(1rem, 4vw, 2.5rem);
   border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
+  /* Three stacked lines: labels in one column, values aligned after them. */
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.45rem 1.25rem; align-items: baseline;
   font: 0.8rem var(--mono); color: var(--text-2);
 }
-.strip p { margin: 0; }
+.strip p { display: contents; margin: 0; }
+@media (max-width: 560px) {
+  .strip { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .strip strong { margin-top: 0.45rem; }
+  .strip p:first-child strong { margin-top: 0; }
+}
 .strip strong { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--text); }
 
 /* ---------------------------------------------------------------- bands */
