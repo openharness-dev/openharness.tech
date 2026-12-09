@@ -104,28 +104,7 @@ a { color: inherit; }
 .brand-mark path { fill: var(--text); }
 .topbar-nav { display: flex; align-items: center; gap: 1.4rem; font-size: 0.92rem; font-weight: 600; }
 .topbar-nav a { text-decoration: none; }
-.topbar-nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
-
-/* ---------------------------------------------------------------- buttons */
-
-.btn {
-  font: inherit; font-weight: 600; font-size: 0.92rem; letter-spacing: 0.02em;
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 0.72rem 1.15rem; border: 1px solid var(--accent);
-  background: var(--accent); color: var(--on-accent); text-decoration: none; white-space: nowrap;
-}
-.btn:hover { background: color-mix(in srgb, var(--accent) 85%, var(--bg)); }
-.btn.secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
-.btn.secondary:hover { border-color: var(--text); background: var(--surface-2); }
-.btn.small { padding: 0.4rem 0.75rem; font-size: 0.82rem; }
-.cta {
-  display: inline-flex; align-items: stretch;
-  background: var(--accent); color: var(--on-accent); text-decoration: none;
-  font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.98rem;
-}
-.cta > span:first-child { padding: 0.95rem 1.5rem; }
-.cta-arrow { display: inline-flex; align-items: center; justify-content: center; width: 3.2rem; font-size: 1.15rem; background: var(--surface); color: var(--text); border: 1px solid var(--accent); }
-.cta:hover .cta-arrow { background: var(--on-accent); }
+.topbar-nav a:not(.cds--btn):hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------------------------------------------------------------- hero */
 
@@ -248,3 +227,38 @@ a { color: inherit; }
 }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+
+/* ================================================================ Carbon
+   Carbon components (@carbon/react) reshaped to the site's look: the theme
+   tokens in src/styles/carbon.scss set the colours; these rules keep the
+   existing shapes (compact, centred, square, 600 weight, Inter). */
+
+[class*="cds--"] { font-family: var(--font); letter-spacing: normal; }
+
+/* Buttons: compact, centred, square (kind primary = filled, tertiary =
+   outlined secondary, size sm = the top bar's small button). */
+.cds--btn {
+  min-block-size: 0; max-inline-size: none; inline-size: auto; padding: 0.72rem 1.15rem;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  font-size: 0.92rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.55;
+  border: 1px solid var(--accent); border-radius: 0; white-space: nowrap; text-decoration: none;
+}
+.cds--btn.cds--btn--sm { padding: 0.4rem 0.75rem; font-size: 0.82rem; }
+.cds--btn--primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.cds--btn--primary:hover { background: color-mix(in srgb, var(--accent) 85%, var(--bg)); color: var(--on-accent); }
+.cds--btn--tertiary { background: transparent; color: var(--text); border-color: var(--border-strong); }
+.cds--btn--tertiary:hover { background: var(--surface-2); color: var(--text); border-color: var(--text); }
+.cds--btn--tertiary:focus { background: transparent; color: var(--text); }
+.cds--btn:focus { box-shadow: none; border-color: var(--accent); outline: none; }
+.cds--btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.cds--btn--tertiary:focus { border-color: var(--border-strong); }
+
+/* The big call to action: label plus an arrow box. */
+.cds--btn.cta {
+  padding: 0; align-items: stretch; gap: 0; border: 0;
+  font-size: 0.98rem; text-transform: uppercase; letter-spacing: 0.03em;
+}
+.cds--btn.cta:hover { background: var(--accent); }
+.cta > span:first-child { padding: 0.95rem 1.5rem; }
+.cta-arrow { display: inline-flex; align-items: center; justify-content: center; width: 3.2rem; font-size: 1.15rem; background: var(--surface); color: var(--text); border: 1px solid var(--accent); }
+.cta:hover .cta-arrow { background: var(--on-accent); }

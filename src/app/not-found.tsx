@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Button } from "@carbon/react";
 import { Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -15,9 +15,7 @@ export default function NotFound() {
         <p className="eyebrow">404</p>
         <h1 className="band-title">This page doesn&apos;t exist</h1>
         <div className="hero-ctas">
-          <Link className="btn" href="/">
-            Back to the home page
-          </Link>
+          <Button href="/">Back to the home page</Button>
         </div>
       </main>
     </>
