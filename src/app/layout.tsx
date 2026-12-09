@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { GA_ID, SITE_URL } from "@/config";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-// Inter, downloaded at build time and served from this site.
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+// IBM Plex (Carbon's typefaces), downloaded at build time and served from
+// this site.
+const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["300", "400", "600"], display: "swap", variable: "--font-plex-sans" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "600"], display: "swap", variable: "--font-plex-mono" });
 
 const title = "OpenHarness: build your own AI agent";
 const description =
@@ -29,8 +31,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#d5d8db" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e0e0e" },
+    { media: "(prefers-color-scheme: light)", color: "#161616" },
+    { media: "(prefers-color-scheme: dark)", color: "#161616" },
   ],
 };
 
@@ -40,7 +42,7 @@ const THEME_BOOT =
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // data-theme is set before hydration by the script below.
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Apply a saved theme before first paint (no flash of the other one).
             Hashed into the CSP by scripts/csp.mjs. */}

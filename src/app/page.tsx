@@ -128,7 +128,7 @@ export default function Home() {
                 <a className="cta" href={`${app}/sign-up`}>
                   <span>Start building</span>
                   <span className="cta-arrow" aria-hidden="true">
-                    ↗
+                    →
                   </span>
                 </a>
                 <a className="btn secondary" href={`${app}/sign-in`}>
@@ -303,7 +303,7 @@ export default function Home() {
             <a className="cta" href={`${app}/sign-up`}>
               <span>Start building</span>
               <span className="cta-arrow" aria-hidden="true">
-                ↗
+                →
               </span>
             </a>
             <a className="btn secondary" href={GITHUB} rel="noreferrer">
