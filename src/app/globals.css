@@ -1,24 +1,25 @@
-/* OpenHarness monochrome industrial theme (same tokens as the app): grey
-   panel on a hairline grid, black ink, square corners with bold corner
+/* OpenHarness monochrome industrial theme, in the app's colours (Carbon's
+   White and a pitch-black Gray 100) and typeface (IBM Plex): a
+   page on a hairline grid, black ink, square corners with bold corner
    brackets. Dark mode inverts it. */
 
 :root {
-  --bg: #d5d8db;
-  --surface: #e2e4e6;
-  --surface-2: #dadde0;
-  --border: #b4b8bc;
-  --border-strong: #85898e;
-  --text: #0b0b0b;
-  --text-2: #26282b;
-  --muted: #5b5f64;
-  --accent: #0b0b0b;
-  --on-accent: #f4f4f4;
-  --grid: rgb(0 0 0 / 0.06);
-  --mark: rgb(255 255 255 / 0.9);
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --surface-2: #e8e8e8;
+  --border: #e0e0e0;
+  --border-strong: #8d8d8d;
+  --text: #161616;
+  --text-2: #393939;
+  --muted: #6f6f6f;
+  --accent: #161616;
+  --on-accent: #ffffff;
+  --grid: rgb(0 0 0 / 0.045);
+  --mark: rgb(0 0 0 / 0.09);
   --corner: 14px;
   --corner-w: 3px;
-  --font: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font: var(--font-plex-sans), "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 
@@ -26,16 +27,16 @@
    (data-theme on <html>, set before first paint from localStorage). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e0e0e;
+    --bg: #000000;
     --surface: #161616;
-    --surface-2: #1b1b1b;
-    --border: #2c2c2c;
-    --border-strong: #565656;
-    --text: #f2f2f2;
-    --text-2: #c8c8c8;
-    --muted: #8b8b8b;
-    --accent: #f2f2f2;
-    --on-accent: #0b0b0b;
+    --surface-2: #262626;
+    --border: #262626;
+    --border-strong: #525252;
+    --text: #f4f4f4;
+    --text-2: #c6c6c6;
+    --muted: #a8a8a8;
+    --accent: #f4f4f4;
+    --on-accent: #000000;
     --grid: rgb(255 255 255 / 0.045);
     --mark: rgb(255 255 255 / 0.1);
     color-scheme: dark;
@@ -43,16 +44,16 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0e0e0e;
+  --bg: #000000;
   --surface: #161616;
-  --surface-2: #1b1b1b;
-  --border: #2c2c2c;
-  --border-strong: #565656;
-  --text: #f2f2f2;
-  --text-2: #c8c8c8;
-  --muted: #8b8b8b;
-  --accent: #f2f2f2;
-  --on-accent: #0b0b0b;
+  --surface-2: #262626;
+  --border: #262626;
+  --border-strong: #525252;
+  --text: #f4f4f4;
+  --text-2: #c6c6c6;
+  --muted: #a8a8a8;
+  --accent: #f4f4f4;
+  --on-accent: #000000;
   --grid: rgb(255 255 255 / 0.045);
   --mark: rgb(255 255 255 / 0.1);
   color-scheme: dark;
@@ -99,12 +100,33 @@ a { color: inherit; }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
-.brand { display: flex; align-items: center; gap: 0.55rem; font-weight: 650; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 0.55rem; font-weight: 600; text-decoration: none; }
 .brand-mark { width: 26px; height: 26px; }
 .brand-mark path { fill: var(--text); }
 .topbar-nav { display: flex; align-items: center; gap: 1.4rem; font-size: 0.92rem; font-weight: 600; }
 .topbar-nav a { text-decoration: none; }
-.topbar-nav a:not(.cds--btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+.topbar-nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------------------------------------------------------------- buttons */
+
+.btn {
+  font: inherit; font-weight: 600; font-size: 0.92rem; letter-spacing: 0.02em;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.72rem 1.15rem; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--on-accent); text-decoration: none; white-space: nowrap;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 85%, var(--bg)); }
+.btn.secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
+.btn.secondary:hover { border-color: var(--text); background: var(--surface-2); }
+.btn.small { padding: 0.4rem 0.75rem; font-size: 0.82rem; }
+.cta {
+  display: inline-flex; align-items: stretch;
+  background: var(--accent); color: var(--on-accent); text-decoration: none;
+  font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.98rem;
+}
+.cta > span:first-child { padding: 0.95rem 1.5rem; }
+.cta-arrow { display: inline-flex; align-items: center; justify-content: center; width: 3.2rem; font-size: 1.15rem; background: var(--surface); color: var(--text); border: 1px solid var(--accent); }
+.cta:hover .cta-arrow { background: var(--on-accent); }
 
 /* ---------------------------------------------------------------- hero */
 
@@ -170,7 +192,7 @@ a { color: inherit; }
 
 .faq { margin-top: 2rem; display: grid; gap: 0.7rem; max-width: 860px; }
 .faq details { padding: 1rem 1.25rem; }
-.faq summary { cursor: pointer; font-weight: 650; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; font-family: var(--mono); }
 .faq details[open] summary::after { content: "−"; }
@@ -180,7 +202,7 @@ a { color: inherit; }
 .final .band-title { max-width: 18ch; }
 
 .hero-mark {
-  margin: 5rem 0 0; font-weight: 800; letter-spacing: -0.05em; line-height: 0.8;
+  margin: 5rem 0 0; font-weight: 700; letter-spacing: -0.05em; line-height: 0.8;
   font-size: clamp(2.6rem, 14vw, 13rem); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-align: center;
   background: linear-gradient(180deg, var(--mark) 10%, transparent 92%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -233,38 +255,3 @@ a { color: inherit; }
 }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
-
-/* ================================================================ Carbon
-   Carbon components (@carbon/react) reshaped to the site's look: the theme
-   tokens in src/styles/carbon.scss set the colours; these rules keep the
-   existing shapes (compact, centred, square, 600 weight, Inter). */
-
-[class*="cds--"] { font-family: var(--font); letter-spacing: normal; }
-
-/* Buttons: compact, centred, square (kind primary = filled, tertiary =
-   outlined secondary, size sm = the top bar's small button). */
-.cds--btn {
-  min-block-size: 0; max-inline-size: none; inline-size: auto; padding: 0.72rem 1.15rem;
-  display: inline-flex; align-items: center; justify-content: center; text-align: center;
-  font-size: 0.92rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.55;
-  border: 1px solid var(--accent); border-radius: 0; white-space: nowrap; text-decoration: none;
-}
-.cds--btn.cds--btn--sm { padding: 0.4rem 0.75rem; font-size: 0.82rem; }
-.cds--btn--primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.cds--btn--primary:hover { background: color-mix(in srgb, var(--accent) 85%, var(--bg)); color: var(--on-accent); }
-.cds--btn--tertiary { background: transparent; color: var(--text); border-color: var(--border-strong); }
-.cds--btn--tertiary:hover { background: var(--surface-2); color: var(--text); border-color: var(--text); }
-.cds--btn--tertiary:focus { background: transparent; color: var(--text); }
-.cds--btn:focus { box-shadow: none; border-color: var(--accent); outline: none; }
-.cds--btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-.cds--btn--tertiary:focus { border-color: var(--border-strong); }
-
-/* The big call to action: label plus an arrow box. */
-.cds--btn.cta {
-  padding: 0; align-items: stretch; gap: 0; border: 0;
-  font-size: 0.98rem; text-transform: uppercase; letter-spacing: 0.03em;
-}
-.cds--btn.cta:hover { background: var(--accent); }
-.cta > span:first-child { padding: 0.95rem 1.5rem; }
-.cta-arrow { display: inline-flex; align-items: center; justify-content: center; width: 3.2rem; font-size: 1.15rem; background: var(--surface); color: var(--text); border: 1px solid var(--accent); }
-.cta:hover .cta-arrow { background: var(--on-accent); }
