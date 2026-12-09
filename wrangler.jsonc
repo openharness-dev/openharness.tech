@@ -10,11 +10,13 @@
   // Set it back to "DNS only" to return to the server behind that record.
   "routes": [{ "pattern": "openharness.tech/*", "zone_name": "openharness.tech" }],
   // `wrangler deploy --env staging` (from the staging branch): a separate
-  // Worker on workers.dev, no custom domain.
+  // Worker on staging.openharness.tech. As a Workers Custom Domain,
+  // Cloudflare creates its DNS record and certificate on deploy.
   "env": {
     "staging": {
       "name": "openharness-site-staging",
-      "workers_dev": true
+      "workers_dev": true,
+      "routes": [{ "pattern": "staging.openharness.tech", "custom_domain": true }]
     }
   }
 }
