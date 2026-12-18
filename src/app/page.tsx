@@ -1,5 +1,5 @@
 import { ThemeToggle } from "@/components/theme-toggle";
-import { APP_URL, GA_ID, GITHUB_URL as GITHUB } from "@/config";
+import { APP_URL, DOCS_URL, GA_ID, GITHUB_URL as GITHUB } from "@/config";
 import { Brand } from "@/components/brand";
 
 // The landing page. Every link into the product is absolute: the app lives
@@ -101,6 +101,9 @@ export default function Home() {
           </a>
           <a className="hide-sm" href="/pricing">
             Pricing
+          </a>
+          <a className="hide-sm" href={DOCS_URL}>
+            Docs
           </a>
           <a className="hide-sm" href={GITHUB} rel="noreferrer">
             GitHub
@@ -329,6 +332,7 @@ export default function Home() {
             GitHub
           </a>
           <a href="/pricing">Pricing</a>
+          <a href={DOCS_URL}>Docs</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/refunds">Refunds</a>

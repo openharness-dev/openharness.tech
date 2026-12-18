@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { APP_URL, GA_ID } from "@/config";
+import { APP_URL, DOCS_URL, GA_ID } from "@/config";
 
 /** Who runs OpenHarness, for the legal pages. */
 export const OPERATOR = "Prakhar Gurunani";
@@ -46,6 +46,7 @@ export function LegalFooter() {
       <Brand />
       <nav aria-label="Footer">
         <Link href="/pricing">Pricing</Link>
+        <a href={DOCS_URL}>Docs</a>
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
         <Link href="/refunds">Refunds</Link>
