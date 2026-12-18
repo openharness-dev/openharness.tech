@@ -99,6 +99,9 @@ export default function Home() {
           <a className="hide-sm" href="#faq">
             FAQ
           </a>
+          <a className="hide-sm" href="/pricing">
+            Pricing
+          </a>
           <a className="hide-sm" href={GITHUB} rel="noreferrer">
             GitHub
           </a>
@@ -325,8 +328,10 @@ export default function Home() {
           <a href={GITHUB} rel="noreferrer">
             GitHub
           </a>
+          <a href="/pricing">Pricing</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
+          <a href="/refunds">Refunds</a>
           {GA_ID ? (
             <a href="#" data-cookie-settings>
               Cookie settings

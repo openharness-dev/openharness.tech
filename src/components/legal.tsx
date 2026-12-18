@@ -45,8 +45,10 @@ export function LegalFooter() {
     <footer className="footer">
       <Brand />
       <nav aria-label="Footer">
+        <Link href="/pricing">Pricing</Link>
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
+        <Link href="/refunds">Refunds</Link>
         <a href={`mailto:${CONTACT}`}>Contact</a>
         {GA_ID ? (
           <a href="#" data-cookie-settings>
