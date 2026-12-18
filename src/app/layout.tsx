@@ -55,11 +55,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <script defer src="/theme.js" />
         {GA_ID ? (
-          <>
-            {/* External files only: the CSP allows no inline script it hasn't hashed. */}
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
-            <script async src="/ga.js" data-id={GA_ID} />
-          </>
+          // Asks first; Google Analytics loads only after the visitor accepts.
+          // An external file: the CSP allows no inline script it hasn't hashed.
+          <script defer src="/consent.js" data-id={GA_ID} />
         ) : null}
       </body>
     </html>
