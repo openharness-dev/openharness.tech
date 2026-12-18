@@ -11,3 +11,5 @@ export const GA_ID = process.env.SITE_ENV === "staging" ? undefined : /^G-[A-Z0-
 export const GITHUB_URL = "https://github.com/openharness-dev/openharness";
 /** True for the staging build (SITE_ENV=staging): not indexed, no analytics. */
 export const STAGING = process.env.SITE_ENV === "staging";
+/** The documentation site. */
+export const DOCS_URL = "https://docs.openharness.tech";

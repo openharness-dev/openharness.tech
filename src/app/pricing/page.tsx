@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Brand } from "@/components/brand";
 import { CONTACT, LegalFooter } from "@/components/legal";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { APP_URL } from "@/config";
+import { APP_URL, DOCS_URL } from "@/config";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -111,6 +111,9 @@ export default function Pricing() {
       <header className="topbar">
         <Brand />
         <nav className="topbar-nav" aria-label="Main">
+          <a className="hide-sm" href={DOCS_URL}>
+            Docs
+          </a>
           <a href={`${APP_URL}/sign-in`}>Sign in</a>
           <a className="btn small" href={`${APP_URL}/sign-up`}>
             Start building
