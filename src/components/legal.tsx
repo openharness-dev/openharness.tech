@@ -6,7 +6,8 @@ import { APP_URL } from "@/config";
 
 /** Who runs OpenHarness, for the legal pages. */
 export const OPERATOR = "Prakhar Gurunani";
-export const CONTACT = "prakhargurunani@gmail.com";
+/** Forwarded to the operator by Cloudflare Email Routing. */
+export const CONTACT = "privacy@openharness.tech";
 
 /** A legal page (privacy policy, terms): title, date and readable prose. */
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {

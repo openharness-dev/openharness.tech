@@ -8,9 +8,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
 };
 
-// TODO before publishing: GOVERNING_LAW (the country whose law applies).
-const GOVERNING_LAW = "[COUNTRY]";
-
 const mail = <a href={`mailto:${CONTACT}`}>{CONTACT}</a>;
 
 export default function Terms() {
@@ -92,7 +89,7 @@ export default function Terms() {
       <h2>Changes and law</h2>
       <p>
         We may update these terms; the new version appears here with a new date, and for significant changes we email account
-        holders. Continuing to use the service means you accept them. These terms are governed by the laws of {GOVERNING_LAW}.
+        holders. Continuing to use the service means you accept them. These terms are governed by the laws of India.
       </p>
     </LegalPage>
   );
