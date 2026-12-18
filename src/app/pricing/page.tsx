@@ -65,7 +65,6 @@ const plans: Plan[] = [
       "10 members included, $10 per month each after",
       "10 active deployments included",
       "$7 per month for each active deployment beyond 10",
-      "Roles and the audit log",
       "90 days of metrics",
       "Priority email support",
     ],

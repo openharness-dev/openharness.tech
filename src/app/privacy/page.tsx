@@ -54,7 +54,10 @@ export default function Privacy() {
           Model provider keys: a key you paste to test an agent in the browser is held in memory for that test only; keys you save for
           a deployment go straight into a secret in your own cloud account.
         </li>
-        <li>Payment details: OpenHarness is free today.</li>
+        <li>
+          Payment details: paid plans are paid through Polar, our payment provider, which handles your card or other payment details;
+          we receive only what we need to manage your plan (such as the plan, status and invoices), never your card number.
+        </li>
       </ul>
 
       <h2>How we use it</h2>
@@ -78,6 +81,7 @@ export default function Privacy() {
         <li><strong>Neon</strong> (database, Frankfurt, Germany): your account and work.</li>
         <li><strong>Cloudflare</strong>: network and security in front of the site and app, test instances and builds, storage for builds and backups, and deployment heartbeats.</li>
         <li><strong>Resend</strong>: sending emails.</li>
+        <li><strong>Polar</strong> (merchant of record): payments, tax and invoices for paid plans.</li>
         <li><strong>Google</strong>: sign-in (if you use it) and analytics.</li>
         <li><strong>GitHub</strong>: sign-in (if you use it).</li>
         <li><strong>Amazon Web Services</strong>: only in your own account, through the role you created, to deploy your agents.</li>
