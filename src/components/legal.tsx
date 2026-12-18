@@ -6,6 +6,16 @@ import { APP_URL } from "@/config";
 
 /** Who runs OpenHarness, for the legal pages. */
 export const OPERATOR = "Prakhar Gurunani";
+export const OPERATOR_URL = "https://www.prakhargurunani.com/";
+
+/** The operator's name, linked to their site. */
+export function Operator() {
+  return (
+    <a href={OPERATOR_URL} rel="noreferrer">
+      {OPERATOR}
+    </a>
+  );
+}
 /** Forwarded to the operator by Cloudflare Email Routing. */
 export const CONTACT = "contact@openharness.tech";
 

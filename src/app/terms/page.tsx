@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTACT, LegalPage, OPERATOR } from "@/components/legal";
+import { CONTACT, LegalPage, Operator } from "@/components/legal";
 
 export const metadata: Metadata = {
   title: "Terms of service",
@@ -14,7 +14,7 @@ export default function Terms() {
   return (
     <LegalPage title="Terms of service" updated="18 December 2026">
       <p>
-        These terms cover your use of OpenHarness (openharness.tech and app.openharness.tech), run by {OPERATOR}, an individual
+        These terms cover your use of OpenHarness (openharness.tech and app.openharness.tech), run by <Operator />, an individual
         (&ldquo;we&rdquo;). By creating an account or using the service you agree to them. Questions: {mail}.
       </p>
 

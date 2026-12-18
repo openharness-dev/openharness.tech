@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT, LegalPage, OPERATOR } from "@/components/legal";
+import { CONTACT, LegalPage, Operator } from "@/components/legal";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -13,7 +13,7 @@ export default function Privacy() {
   return (
     <LegalPage title="Privacy policy" updated="18 December 2026">
       <p>
-        OpenHarness (openharness.tech and app.openharness.tech) is run by {OPERATOR}, an individual, who is responsible for the
+        OpenHarness (openharness.tech and app.openharness.tech) is run by <Operator />, an individual, who is responsible for the
         personal data described here. Questions and requests: {mail}.
       </p>
 
