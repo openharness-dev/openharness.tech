@@ -1,5 +1,5 @@
 import { ThemeToggle } from "@/components/theme-toggle";
-import { APP_URL, GITHUB_URL as GITHUB } from "@/config";
+import { APP_URL, GA_ID, GITHUB_URL as GITHUB } from "@/config";
 import { Brand } from "@/components/brand";
 
 // The landing page. Every link into the product is absolute: the app lives
@@ -327,6 +327,11 @@ export default function Home() {
           </a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
+          {GA_ID ? (
+            <a href="#" data-cookie-settings>
+              Cookie settings
+            </a>
+          ) : null}
         </nav>
         <p className="muted">© 2026 OpenHarness</p>
       </footer>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { APP_URL } from "@/config";
+import { APP_URL, GA_ID } from "@/config";
 
 /** Who runs OpenHarness, for the legal pages. */
 export const OPERATOR = "Prakhar Gurunani";
@@ -48,6 +48,11 @@ export function LegalFooter() {
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
         <a href={`mailto:${CONTACT}`}>Contact</a>
+        {GA_ID ? (
+          <a href="#" data-cookie-settings>
+            Cookie settings
+          </a>
+        ) : null}
       </nav>
       <p className="muted">© 2026 OpenHarness</p>
     </footer>

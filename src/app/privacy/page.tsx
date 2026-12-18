@@ -41,8 +41,9 @@ export default function Privacy() {
           response times, readiness and version). They never include prompts, answers or your model keys.
         </li>
         <li>
-          <strong>Usage analytics:</strong> Google Analytics measures visits to this site and the app (pages viewed and a few
-          product events, never what you type). It sets cookies.
+          <strong>Usage analytics, only if you accept:</strong> Google Analytics measures visits to this site and the app (pages
+          viewed and a few product events, never what you type). It loads, and sets its cookies, only after you click Accept;
+          &ldquo;Cookie settings&rdquo; at the bottom of the page (or in the app&apos;s account settings) changes your answer.
         </li>
       </ul>
 
@@ -93,16 +94,19 @@ export default function Privacy() {
 
       <h2>Your choices and rights</h2>
       <p>
-        You can see and change your account details in the app. To get a copy of your data, correct it, or delete your account and
-        everything in it, email {mail} from your account&apos;s address; we answer within 30 days. Deleting your account also removes
-        the link to Google or GitHub; you can revoke our access on their side at any time too. Depending on where you live you may
+        You can see and change your account details in the app, and delete your account yourself in <strong>Settings → Account →
+        Delete account</strong>: it removes your account, your sign-in methods and the organizations only you belong to (remove their
+        deployments first; owners of shared organizations hand them over first). To get a copy of your data or correct it, or if you
+        can&apos;t sign in, email {mail} from your account&apos;s address; we answer within 30 days. Deleting your account also removes the
+        link to Google or GitHub; you can revoke our access on their side at any time too. Depending on where you live you may
         have further rights, including to complain to your data protection authority.
       </p>
 
       <h2>Cookies</h2>
       <p>
-        The app uses a cookie to keep you signed in, which it can&apos;t work without. Google Analytics sets cookies to count visits.
-        Your browser also remembers your light or dark theme.
+        The app uses a cookie to keep you signed in, which it can&apos;t work without, and one that remembers your answer about
+        analytics (shared by this site and the app). Google Analytics sets cookies only if you accept. Your browser also remembers
+        your light or dark theme.
       </p>
 
       <h2>Children</h2>
