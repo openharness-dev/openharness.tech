@@ -255,3 +255,14 @@ a { color: inherit; }
 }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+
+/* Legal pages (privacy, terms): readable prose. */
+.legal { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.legal .band-title { max-width: none; }
+.legal-body { max-width: 72ch; margin-top: 2rem; color: var(--text-2); line-height: 1.65; }
+.legal-body h2 { font-size: 1.1rem; color: var(--text); margin: 2.2rem 0 0.6rem; letter-spacing: -0.01em; }
+.legal-body p, .legal-body ul { margin: 0 0 1rem; }
+.legal-body ul { padding-left: 1.2rem; }
+.legal-body li { margin: 0.35rem 0; }
+.legal-body strong { color: var(--text); font-weight: 600; }
+.legal-body a { color: var(--text); text-underline-offset: 3px; }

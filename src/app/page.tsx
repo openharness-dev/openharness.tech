@@ -325,6 +325,8 @@ export default function Home() {
           <a href={GITHUB} rel="noreferrer">
             GitHub
           </a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
         </nav>
         <p className="muted">© 2026 OpenHarness</p>
       </footer>

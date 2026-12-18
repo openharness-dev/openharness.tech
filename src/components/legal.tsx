@@ -1,0 +1,44 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Brand } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { APP_URL } from "@/config";
+
+/** Who runs OpenHarness, for the legal pages. */
+export const OPERATOR = "Prakhar Gurunani";
+export const CONTACT = "prakhargurunani@gmail.com";
+
+/** A legal page (privacy policy, terms): title, date and readable prose. */
+export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
+  return (
+    <>
+      <header className="topbar">
+        <Brand />
+        <nav className="topbar-nav" aria-label="Main">
+          <a href={`${APP_URL}/sign-in`}>Sign in</a>
+          <ThemeToggle />
+        </nav>
+      </header>
+      <main className="band legal" id="main">
+        <p className="eyebrow">Last updated {updated}</p>
+        <h1 className="band-title">{title}</h1>
+        <div className="legal-body">{children}</div>
+      </main>
+      <LegalFooter />
+    </>
+  );
+}
+
+export function LegalFooter() {
+  return (
+    <footer className="footer">
+      <Brand />
+      <nav aria-label="Footer">
+        <Link href="/privacy">Privacy</Link>
+        <Link href="/terms">Terms</Link>
+        <a href={`mailto:${CONTACT}`}>Contact</a>
+      </nav>
+      <p className="muted">© 2026 OpenHarness</p>
+    </footer>
+  );
+}
