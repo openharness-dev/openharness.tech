@@ -58,11 +58,18 @@ export default function Terms() {
       </ul>
       <p>We may suspend or close accounts that do, and remove content that breaks these terms.</p>
 
-      <h2>Open source</h2>
+      <h2>Software and agent binaries</h2>
       <p>
-        OpenHarness&apos;s source code is published under its own licence, on{" "}
-        <a href="https://github.com/openharness-dev/openharness" rel="noreferrer">GitHub</a>. That licence, not these terms, governs
-        your use of the code itself; these terms cover the hosted service.
+        OpenHarness, including its agent runtime, is proprietary software owned by the operator. These terms give you the right to use the
+        service; they don&apos;t give you its source code or any other right to the software.
+      </p>
+      <p>
+        When OpenHarness builds an agent for you (a binary you download, or a deployment in your cloud account), you may run it, and copy
+        and distribute it unmodified as part of your own products and services, for as long as you like, including after you stop using
+        the service. You may not modify, decompile, disassemble or reverse-engineer the runtime inside it, except where the law allows
+        that despite this restriction, or use it to build a product that competes with OpenHarness. Your agent&apos;s spec (its prompts,
+        tools and settings) is yours. Each binary prints its licence, including notices for third-party software it contains, with{" "}
+        <code>--license</code>.
       </p>
 
       <h2>Availability and warranty</h2>

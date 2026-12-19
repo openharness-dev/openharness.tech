@@ -1,6 +1,6 @@
 # openharness.tech
 
-The product site for [OpenHarness](https://github.com/openharness-dev/openharness): a static Next.js export served by Cloudflare (and, as a fallback, by nginx). The app itself (accounts, builder, dashboard) lives at [app.openharness.tech](https://app.openharness.tech), in the main repo.
+The product site for [OpenHarness](https://openharness.tech): a static Next.js export served by Cloudflare (and, as a fallback, by nginx). The app itself (accounts, builder, dashboard) lives at [app.openharness.tech](https://app.openharness.tech), in a separate, private repository.
 
 ## Develop
 
@@ -57,10 +57,8 @@ The container is `nginx-unprivileged` (non-root, port 8080), with a health check
 
 ## Brand assets
 
-`src/app/icon.svg`, `favicon.ico`, `apple-icon.png` and `public/og.png` come from the main repo's `brand/build.py`. Regenerate there and copy them over.
+`src/app/icon.svg`, `favicon.ico`, `apple-icon.png` and `public/og.png` come from the app repository's `brand/build.py`. Regenerate there and copy them over.
 
-## Contributing and license
+## License
 
-Issues and pull requests are welcome. The contributing guide, code of conduct and security policy live in the main repository: [openharness-dev/openharness](https://github.com/openharness-dev/openharness/blob/main/CONTRIBUTING.md). Report security problems privately, as described in its [SECURITY.md](https://github.com/openharness-dev/openharness/blob/main/SECURITY.md).
-
-Licensed under the [Apache License 2.0](LICENSE).
+This site's code is licensed under the [Apache License 2.0](LICENSE). The OpenHarness name, logo and product are not; OpenHarness itself is proprietary. Report security problems to [contact@openharness.tech](mailto:contact@openharness.tech).

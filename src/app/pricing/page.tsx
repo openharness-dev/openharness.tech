@@ -99,10 +99,6 @@ const faq: { q: string; a: string }[] = [
     q: "Can I change plans or cancel?",
     a: "Any time, from the organization's billing settings. Upgrades apply at once; cancelling keeps your plan until the end of the period you paid for. On a smaller plan, nothing is deleted and running deployments keep running; those over its limit can't be updated until you pause or remove others. If a payment fails, your plan stays on for 7 days while you update your card. See the refund policy for refunds.",
   },
-  {
-    q: "Can I self-host instead?",
-    a: "Yes. OpenHarness is open source, and you can run it on your own servers for free. The hosted service adds managed deployments, alerts, metrics and team features without running anything yourself.",
-  },
 ];
 
 export default function Pricing() {
