@@ -60,7 +60,7 @@ const plans: Plan[] = [
     price: "$79",
     per: "per month",
     blurb: "For teams shipping several agents.",
-    cta: { label: "Try free for 14 days", href: `${APP_URL}/sign-up` },
+    cta: { label: "Get started", href: `${APP_URL}/sign-up` },
     features: [
       "10 members included, $10 per month each after",
       "10 active deployments included",
@@ -81,7 +81,7 @@ const plans: Plan[] = [
 const faq: { q: string; a: string }[] = [
   {
     q: "What is an active deployment?",
-    a: "A deployed agent that is running in your cloud account. Paused and removed deployments don't count, so you can pause an agent you don't need and stop paying for it. Charges for deployments beyond your plan's included number are based on how many were active during the month.",
+    a: "A deployed agent that is running in your cloud account. Paused and removed deployments don't count, so you can pause an agent you don't need and stop paying for it. Deployments beyond your plan's included number are charged on the highest number you had active in each month.",
   },
   {
     q: "Do you charge for my cloud or model usage?",
@@ -89,7 +89,7 @@ const faq: { q: string; a: string }[] = [
   },
   {
     q: "How does the free trial work?",
-    a: "Start a 14-day trial of Pro or Team from the app, without a credit card. Add a payment method before it ends to keep the plan; otherwise the organization returns to Free. Nothing is deleted, and running deployments keep running.",
+    a: "Start a 14-day trial of Pro from the app, without a credit card, once per organization. Subscribe before it ends to keep Pro; otherwise the organization moves to Free. Nothing is deleted, and running deployments keep running.",
   },
   {
     q: "Is it the same price everywhere?",
@@ -97,7 +97,7 @@ const faq: { q: string; a: string }[] = [
   },
   {
     q: "Can I change plans or cancel?",
-    a: "Any time, from the organization's billing settings. Upgrades apply at once; cancelling keeps your plan until the end of the period you paid for. See the refund policy for refunds.",
+    a: "Any time, from the organization's billing settings. Upgrades apply at once; cancelling keeps your plan until the end of the period you paid for. On a smaller plan, nothing is deleted and running deployments keep running; those over its limit can't be updated until you pause or remove others. If a payment fails, your plan stays on for 7 days while you update your card. See the refund policy for refunds.",
   },
   {
     q: "Can I self-host instead?",
