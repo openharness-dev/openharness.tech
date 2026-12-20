@@ -25,8 +25,36 @@ const components: { title: string; summary: string }[] = [
 const steps = [
   { n: "01", title: "Start from a preset", body: "Minimal proxy, research assistant, coding agent or support agent, or a blank spec." },
   { n: "02", title: "Shape every component", body: "Walk through all 14 parts of the harness. Each step explains what it does and why." },
-  { n: "03", title: "Test it live", body: "Chat with your agent in the browser, with tool calls and traces, before you ship anything." },
+  { n: "03", title: "Test it live", body: "Chat with your agent in the browser, with tool calls and traces, before you ship anything. Each test runs in its own isolated container." },
   { n: "04", title: "Ship it", body: "Download one binary for macOS, Linux or Windows, or deploy to your own AWS, Google Cloud or Azure account with an HTTPS endpoint and API keys." },
+];
+
+// Running agents: what a deployment gets, beyond the binary.
+const operate = [
+  {
+    title: "Your cloud, no keys shared",
+    body: "Connect your AWS account with one CloudFormation stack: OpenHarness gets short-lived access to what it creates, never your keys. Pick a region and server size, with the monthly cost shown before you deploy.",
+  },
+  {
+    title: "HTTPS endpoint and API keys",
+    body: "Every deployment gets its own HTTPS address and API keys you create, name and revoke. Your model keys go straight into a secret in your own account.",
+  },
+  {
+    title: "Updates without downtime",
+    body: "Ship a new version and a fresh server takes over before the old one goes. Roll back to the previous version in one click; restart or resize the same way.",
+  },
+  {
+    title: "Pause when you don't need it",
+    body: "Pausing stops the server and keeps its disk, secrets and API keys, so AWS bills only for the disk and secrets. Resume brings it back at the same address.",
+  },
+  {
+    title: "Metrics",
+    body: "Requests, failures, p50 and p95 latency and uptime for each deployment, from the last hour to the last 90 days, with daily totals.",
+  },
+  {
+    title: "Email alerts",
+    body: "Hear about it when an agent goes down, isn't ready, returns too many errors or fails to deploy: once when it starts and once when it clears, for the environments you choose.",
+  },
 ];
 
 const features = [
@@ -36,7 +64,7 @@ const features = [
   },
   {
     title: "One file, no runtime",
-    body: "A single static binary of a few megabytes with your spec built in. No Python, no Node, no containers required, though a Docker bundle is one click away.",
+    body: "A single static binary of a few megabytes with your spec built in. No Python, no Node, no containers required, though a Docker bundle is one click away. Every download is signed, so you can check it came from us.",
   },
   {
     title: "Any model",
@@ -71,7 +99,7 @@ const faqs = [
   },
   {
     q: "Where does my agent run, and who sees my data?",
-    a: "Wherever you run the binary: your laptop, a server, a container. It calls your model provider directly; nothing passes through OpenHarness. When you test in the browser, the key you paste is held in memory for that preview only and never stored.",
+    a: "Wherever you choose: a binary you download runs on your laptop, a server or a container; a deployment runs in your own cloud account. Either way it calls your model provider directly, and your conversations never pass through OpenHarness; deployments report only counters (requests, errors, tokens, response times) for metrics and alerts. When you test in the browser, the key you paste is held in memory for that test only and never stored.",
   },
   {
     q: "How do I protect the endpoint?",
@@ -79,7 +107,15 @@ const faqs = [
   },
   {
     q: "Can I deploy it to my cloud from here?",
-    a: "Yes, into your own AWS, Google Cloud or Azure account. AWS is live today: connect it with one CloudFormation stack (no AWS keys leave your hands), point an environment at a version and deploy. The agent runs in your account behind an HTTPS endpoint, with API keys and usage managed from OpenHarness. Google Cloud and Azure are coming soon, with the same keyless setup.",
+    a: "Yes, into your own AWS, Google Cloud or Azure account. AWS is live today: connect it with one CloudFormation stack (no AWS keys leave your hands), point an environment at a version and deploy. The agent runs in your account behind an HTTPS endpoint, with API keys, metrics and alerts managed from OpenHarness, and updates roll out with no downtime. Google Cloud and Azure are coming soon, with the same keyless setup.",
+  },
+  {
+    q: "How do versions work?",
+    a: "Every time you save a version it's fixed: you can compare any two, restore an old one into your draft, and build or deploy any of them. Point the dev, staging and production environments at the versions you want; promoting to production needs an owner or admin.",
+  },
+  {
+    q: "What does it cost?",
+    a: "Building, testing and one deployment to dev are free. Pro is $19 a month and Team $79, per organization, with more members, deployments in any environment and longer metrics; paused deployments are free. Your cloud and model costs are billed by your providers. See the pricing page.",
   },
 ];
 
@@ -95,6 +131,9 @@ export default function Home() {
           </a>
           <a className="hide-sm" href="#components">
             Components
+          </a>
+          <a className="hide-sm" href="#deploy">
+            Deploy
           </a>
           <a className="hide-sm" href="#faq">
             FAQ
@@ -230,6 +269,24 @@ export default function Home() {
           </div>
         </section>
 
+        {/* --------------------------------------------------------- operate */}
+        <section className="band" id="deploy">
+          <p className="eyebrow">Deploy and run</p>
+          <h2 className="band-title">Deployed in your cloud, run from here</h2>
+          <p className="band-sub">
+            Deploy any saved version into your own cloud account. The agent runs there, close to your data; OpenHarness
+            handles the rollout, keys, metrics and alerts.
+          </p>
+          <div className="feature-grid">
+            {operate.map((f) => (
+              <div key={f.title} className="feature">
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* ------------------------------------------------------------ code */}
         <section className="band split">
           <div>
@@ -279,8 +336,9 @@ export default function Home() {
             <h3>On the roadmap</h3>
             <ul>
               <li>Google Cloud and Azure deploys, joining AWS</li>
-              <li>Autoscaling and one-click rollbacks for deployed agents</li>
-              <li>Signed binaries, a CLI and a public API</li>
+              <li>Autoscaling for deployed agents</li>
+              <li>Alerts to Slack and webhooks, alongside email</li>
+              <li>A CLI and a public API</li>
             </ul>
           </div>
         </section>
