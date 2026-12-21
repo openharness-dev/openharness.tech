@@ -12,7 +12,7 @@ const mail = <a href={`mailto:${CONTACT}`}>{CONTACT}</a>;
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of service" updated="18 December 2026">
+    <LegalPage title="Terms of service" updated="21 December 2026">
       <p>
         These terms cover your use of OpenHarness (openharness.tech and app.openharness.tech), run by <Operator />, an individual
         (&ldquo;we&rdquo;). By creating an account or using the service you agree to them. Questions: {mail}.
@@ -20,7 +20,7 @@ export default function Terms() {
 
       <h2>The service</h2>
       <p>
-        OpenHarness lets you design AI agent harnesses, test them, download them as programs and deploy them to your own cloud
+        OpenHarness lets you design AI agent harnesses, test them and deploy them to your own cloud
         account. It is free today. We may change, add or remove features, and will give reasonable notice before removing something
         you rely on where we can.
       </p>
@@ -64,12 +64,20 @@ export default function Terms() {
         service; they don&apos;t give you its source code or any other right to the software.
       </p>
       <p>
-        When OpenHarness builds an agent for you (a binary you download, or a deployment in your cloud account), you may run it, and copy
-        and distribute it unmodified as part of your own products and services, for as long as you like, including after you stop using
-        the service. You may not modify, decompile, disassemble or reverse-engineer the runtime inside it, except where the law allows
-        that despite this restriction, or use it to build a product that competes with OpenHarness. Your agent&apos;s spec (its prompts,
-        tools and settings) is yours. Each binary prints its licence, including notices for third-party software it contains, with{" "}
-        <code>--license</code>.
+        When you deploy an agent, OpenHarness builds it into a program that runs on a server in your cloud account. You may run that
+        program only as part of the deployment OpenHarness manages for you. You may not copy it off that server, run it anywhere else or
+        distribute it.
+      </p>
+      <p>
+        OpenHarness used to let you download agents as programs. If you downloaded one before 21 December 2026, you may keep running it,
+        and copy and distribute it unmodified as part of your own products and services, for as long as you like, including after you
+        stop using the service.
+      </p>
+      <p>
+        In every case, you may not modify, decompile, disassemble or reverse-engineer the runtime inside an agent, except where the law
+        allows that despite this restriction, or use it to build a product that competes with OpenHarness. Your agent&apos;s spec (its
+        prompts, tools and settings) is yours, and you can export it at any time. Each program prints its licence, including notices for
+        third-party software it contains, with <code>--license</code>.
       </p>
 
       <h2>Availability and warranty</h2>

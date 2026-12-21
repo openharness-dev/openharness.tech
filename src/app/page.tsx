@@ -26,10 +26,10 @@ const steps = [
   { n: "01", title: "Start from a preset", body: "Minimal proxy, research assistant, coding agent or support agent, or a blank spec." },
   { n: "02", title: "Shape every component", body: "Walk through all 14 parts of the harness. Each step explains what it does and why." },
   { n: "03", title: "Test it live", body: "Chat with your agent in the browser, with tool calls and traces, before you ship anything. Each test runs in its own isolated container." },
-  { n: "04", title: "Ship it", body: "Download one binary for macOS, Linux or Windows, or deploy to your own AWS, Google Cloud or Azure account with an HTTPS endpoint and API keys." },
+  { n: "04", title: "Ship it", body: "Deploy any saved version to your own AWS, Google Cloud or Azure account, with an HTTPS endpoint and API keys." },
 ];
 
-// Running agents: what a deployment gets, beyond the binary.
+// Running agents: what a deployment gets.
 const operate = [
   {
     title: "Your cloud, no keys shared",
@@ -63,8 +63,8 @@ const features = [
     body: "POST /v1/chat/completions with streaming, plus /v1/models. Point any OpenAI SDK, LangChain app or IDE plugin at it and change nothing else.",
   },
   {
-    title: "One file, no runtime",
-    body: "A single static binary of a few megabytes with your spec built in. No Python, no Node, no containers required, though a Docker bundle is one click away. Every download is signed, so you can check it came from us.",
+    title: "Small and fast",
+    body: "Your agent is compiled into a single static binary of a few megabytes with its spec built in: no Python or Node to install, quick to start. Every build is signed and checked before it runs on your server.",
   },
   {
     title: "Any model",
@@ -72,7 +72,7 @@ const features = [
   },
   {
     title: "Your keys stay yours",
-    body: "Specs and binaries never contain secrets. The agent reads its model key from its own environment and talks to the provider directly.",
+    body: "Specs and builds never contain secrets. Your model key lives in a secret in your own cloud account, and the agent talks to the provider directly.",
   },
   {
     title: "Real tools, safely",
@@ -91,7 +91,7 @@ const faqs = [
   },
   {
     q: "Do I need an account?",
-    a: "Yes, a free one. Your harnesses are saved with their version history, test runs and downloads are tied to your organization, and teammates join with roles and an audit log. Signing up takes an email address, or GitHub or Google.",
+    a: "Yes, a free one. Your harnesses are saved with their version history, test runs and deployments are tied to your organization, and teammates join with roles and an audit log. Signing up takes an email address, or GitHub or Google.",
   },
   {
     q: "Which models can I use?",
@@ -99,11 +99,11 @@ const faqs = [
   },
   {
     q: "Where does my agent run, and who sees my data?",
-    a: "Wherever you choose: a binary you download runs on your laptop, a server or a container; a deployment runs in your own cloud account. Either way it calls your model provider directly, and your conversations never pass through OpenHarness; deployments report only counters (requests, errors, tokens, response times) for metrics and alerts. When you test in the browser, the key you paste is held in memory for that test only and never stored.",
+    a: "In your own cloud account, as a deployment OpenHarness manages. It calls your model provider directly, and your conversations never pass through OpenHarness; deployments report only counters (requests, errors, tokens, response times) for metrics and alerts. When you test in the browser, the key you paste is held in memory for that test only and never stored.",
   },
   {
     q: "How do I protect the endpoint?",
-    a: "Turn on API keys in the Identity & API step. The binary then requires a bearer token on every request, read from an environment variable you choose, so keys never live in the file.",
+    a: "Every deployment requires an API key as a bearer token on every request. You create, name and revoke keys on the deployment's page; the agent keeps only their hashes.",
   },
   {
     q: "Can I deploy it to my cloud from here?",
@@ -111,7 +111,7 @@ const faqs = [
   },
   {
     q: "How do versions work?",
-    a: "Every time you save a version it's fixed: you can compare any two, restore an old one into your draft, and build or deploy any of them. Point the dev, staging and production environments at the versions you want; promoting to production needs an owner or admin.",
+    a: "Every time you save a version it's fixed: you can compare any two, restore an old one into your draft, and deploy any of them. Point the dev, staging and production environments at the versions you want; promoting to production needs an owner or admin.",
   },
   {
     q: "What does it cost?",
@@ -163,8 +163,8 @@ export default function Home() {
               </h1>
               <p className="hero-sub">
                 Pick the model, write the prompt, wire up tools, skills, memory, the loop, sub-agents, permissions,
-                guardrails and hooks. Test it here, then ship it as one binary with an OpenAI-compatible API, or deploy it
-                into your own AWS, Google Cloud or Azure account.
+                guardrails and hooks. Test it here, then deploy it into your own AWS, Google Cloud or Azure account
+                with an OpenAI-compatible API.
               </p>
               <div className="hero-ctas">
                 <a className="cta" href={`${app}/sign-up`}>
@@ -179,7 +179,7 @@ export default function Home() {
               </div>
               <p className="hero-note">Free account. From blank spec to running agent in minutes.</p>
             </div>
-            <div className="card terminal" aria-label="Running a downloaded agent">
+            <div className="card terminal" aria-label="Calling a deployed agent">
               <div className="terminal-bar">
                 <span />
                 <span />
@@ -188,10 +188,9 @@ export default function Home() {
               </div>
               <pre>
                 <code>
-                  <span className="t-dim">$</span> DEEPSEEK_API_KEY=… ./research-agent{"\n"}
-                  <span className="t-dim">listening on 127.0.0.1:8080/v1</span>
-                  {"\n\n"}
-                  <span className="t-dim">$</span> curl localhost:8080/v1/chat/completions \{"\n"}
+                  <span className="t-dim">$</span> AGENT=https://agent.run.openharness.tech{"\n"}
+                  <span className="t-dim">$</span> curl $AGENT/v1/chat/completions \{"\n"}
+                  {"    "}-H &quot;Authorization: Bearer $KEY&quot; \{"\n"}
                   {"    "}-d &apos;{"{"}&quot;model&quot;:&quot;research-agent&quot;,{"\n"}
                   {"         "}&quot;messages&quot;:[{"{"}&quot;role&quot;:&quot;user&quot;,{"\n"}
                   {"         "}&quot;content&quot;:&quot;Compare 3 vector DBs&quot;{"}"}]{"}"}&apos;{"\n\n"}
@@ -203,7 +202,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-flow" aria-hidden="true">
-            <span>spec.json</span>→<span>go build</span>→<span>./agent</span>→<span>POST /v1/chat/completions</span>
+            <span>spec.json</span>→<span>v3</span>→<span>your cloud</span>→<span>POST /v1/chat/completions</span>
           </div>
         </section>
 
@@ -212,9 +211,6 @@ export default function Home() {
           <p>
             <strong>Models:</strong> OpenAI · Anthropic · DeepSeek · OpenRouter · Ollama · vLLM · any OpenAI-compatible
             API
-          </p>
-          <p>
-            <strong>Runs on:</strong> macOS · Linux · Windows · Docker, on Intel and ARM
           </p>
           <p>
             <strong>Deploys to:</strong> AWS · Google Cloud · Azure, in your own account
@@ -257,7 +253,7 @@ export default function Home() {
 
         {/* -------------------------------------------------------- features */}
         <section className="band" id="features">
-          <p className="eyebrow">What you download</p>
+          <p className="eyebrow">What you deploy</p>
           <h2 className="band-title">A real service, not a notebook</h2>
           <div className="feature-grid">
             {features.map((f) => (
@@ -301,7 +297,7 @@ export default function Home() {
             <code>
               <span className="t-dim">from</span> openai <span className="t-dim">import</span> OpenAI{"\n\n"}
               client = OpenAI({"\n"}
-              {"    "}base_url=<span className="t-str">&quot;http://localhost:8080/v1&quot;</span>,{"\n"}
+              {"    "}base_url=<span className="t-str">&quot;https://agent.run.openharness.tech/v1&quot;</span>,{"\n"}
               {"    "}api_key=<span className="t-str">&quot;your-agent-key&quot;</span>,{"\n"}){"\n\n"}
               reply = client.chat.completions.create({"\n"}
               {"    "}model=<span className="t-str">&quot;research-agent&quot;</span>,{"\n"}
