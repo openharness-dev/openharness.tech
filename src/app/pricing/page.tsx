@@ -72,7 +72,7 @@ const plans: Plan[] = [
     price: "Custom",
     blurb: "Volume pricing, SSO and a support agreement.",
     cta: { label: "Contact us", href: `mailto:${CONTACT}?subject=OpenHarness%20Enterprise` },
-    features: ["Unlimited members", "Volume pricing for deployments", "Single sign-on (SSO)", "Uptime and support agreement", "Invoice billing"],
+    features: ["Unlimited members", "Volume pricing for deployments", "Single sign-on over OIDC or SAML, optionally required for your domain", "Uptime and support agreement", "Invoice billing"],
   },
 ];
 

@@ -325,7 +325,7 @@ export default function Home() {
             </div>
             <div className="feature">
               <h3>Secure accounts</h3>
-              <p>Email verification, two-factor codes, passkeys, GitHub and Google sign-in, and a list of every signed-in device.</p>
+              <p>Email verification, two-factor codes, passkeys, GitHub and Google sign-in, and a list of every signed-in device. On Enterprise, single sign-on through your own identity provider.</p>
             </div>
           </div>
           <div className="card roadmap">
