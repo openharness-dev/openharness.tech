@@ -52,6 +52,10 @@ const operate = [
     body: "Requests, failures, p50 and p95 latency and uptime for each deployment, from the last hour to the last 90 days, with daily totals.",
   },
   {
+    title: "Traces of every request",
+    body: "See what the agent did for each request: every model call, tool and guardrail on a timeline, with timings and tokens. Find one by its trace id, or show only the errors. Traces never contain prompts, replies or tool data.",
+  },
+  {
     title: "Email alerts",
     body: "Hear about it when an agent goes down, isn't ready, returns too many errors or fails to deploy: once when it starts and once when it clears, for the environments you choose.",
   },
@@ -99,7 +103,7 @@ const faqs = [
   },
   {
     q: "Where does my agent run, and who sees my data?",
-    a: "In your own cloud account, as a deployment OpenHarness manages. It calls your model provider directly, and your conversations never pass through OpenHarness; deployments report only counters (requests, errors, tokens, response times) for metrics and alerts. When you test in the browser, the key you paste is held in memory for that test only and never stored.",
+    a: "In your own cloud account, as a deployment OpenHarness manages. It calls your model provider directly, and your conversations never pass through OpenHarness. Deployments report counters (requests, errors, tokens, response times) for metrics and alerts, and a trace of each request's steps (which model and tools ran, for how long), never the prompts, replies or tool data themselves. When you test in the browser, the key you paste is held in memory for that test only and never stored.",
   },
   {
     q: "How do I protect the endpoint?",
