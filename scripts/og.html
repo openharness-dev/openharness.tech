@@ -1,23 +1,26 @@
 <!doctype html><meta charset="utf-8">
-<!-- Source of public/og.png (1200x630). WhatsApp crops it to the middle 630px square, so everything that matters sits there.
+<!-- Source of public/og.png (1200x630), in the homepage's light theme: its font, headline style, colours and 64px grid
+     (src/app/globals.css; the grid is a little stronger here so it survives scaling).
+     WhatsApp crops to the middle 630px square, so everything that matters sits there.
      Render at 1200x800 with headless Chrome (its viewport is shorter than the window), then crop to the top 630px. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@600;700&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;600;700&display=block">
 <style>
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;overflow:hidden;background:#000;color:#fff;font-family:"IBM Plex Sans",sans-serif;position:relative}
-.core{position:absolute;left:332px;width:560px;top:44px;text-align:left}
-.brand{display:flex;align-items:center;gap:14px;font-weight:600;font-size:34px;letter-spacing:-.01em}
-h1{font-size:84px;line-height:.98;font-weight:700;letter-spacing:-.035em;margin-top:32px}
-.clouds{margin-top:24px;font-size:30px;font-weight:600;color:#c6c6c6}
-.run{position:absolute;left:0;right:0;bottom:0;height:132px;border-top:1px solid #393939}
-.run i{position:absolute;height:28px;padding:0 10px;font:400 17px/28px "IBM Plex Mono",monospace;font-style:normal;white-space:nowrap}
+body{width:1200px;height:630px;overflow:hidden;position:relative;color:#161616;font-family:"IBM Plex Sans",sans-serif;background-color:#fff;
+background-image:linear-gradient(rgb(0 0 0/.08) 1px,transparent 1px),linear-gradient(90deg,rgb(0 0 0/.08) 1px,transparent 1px);background-size:64px 64px;background-position:-8px -1px}
+.core{position:absolute;left:330px;width:560px;top:34px}
+.brand{display:flex;align-items:center;gap:14px;font-weight:600;font-size:32px}
+h1{font-size:85px;line-height:.96;font-weight:700;letter-spacing:-.03em;text-transform:uppercase;margin-top:22px}
+h1 em{font-style:normal;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.08em}
+.clouds{margin-top:24px;font-size:28px;color:#393939}
+.run i{position:absolute;height:26px;padding:0 10px;font:400 16px/26px "IBM Plex Mono",monospace;font-style:normal;white-space:nowrap}
 </style>
-<div class="core"><div class="brand"><svg viewBox="185 206.1 347.8 347.8" width="44" height="44" fill="#fff"><path d="M343.8 317.3 L384.5 270.8 L499.8 288.2 L518.7 344.3Z M405.6 335.6 L466.3 347.6 L508.9 456.1 L469.7 500.5Z M420.7 398.3 L440.7 456.8 L368.0 547.9 L309.9 536.2Z M374.0 442.7 L333.3 489.2 L218.0 471.8 L199.1 415.7Z M312.2 424.4 L251.5 412.4 L208.9 303.9 L248.1 259.5Z M297.1 361.7 L277.1 303.2 L349.8 212.1 L407.9 223.8Z"/></svg>OpenHarness</div>
-<h1>Deploy AI<br>agents to your<br>own cloud.</h1>
+<div class="core"><div class="brand"><svg viewBox="185 206.1 347.8 347.8" width="44" height="44" fill="#161616"><path d="M343.8 317.3 L384.5 270.8 L499.8 288.2 L518.7 344.3Z M405.6 335.6 L466.3 347.6 L508.9 456.1 L469.7 500.5Z M420.7 398.3 L440.7 456.8 L368.0 547.9 L309.9 536.2Z M374.0 442.7 L333.3 489.2 L218.0 471.8 L199.1 415.7Z M312.2 424.4 L251.5 412.4 L208.9 303.9 L248.1 259.5Z M297.1 361.7 L277.1 303.2 L349.8 212.1 L407.9 223.8Z"/></svg>OpenHarness</div>
+<h1>Deploy AI<br>agents to<br>your own<br><em>cloud</em>.</h1>
 <p class="clouds">AWS, Google Cloud or Azure</p></div>
 <div class="run">
-<i style="left:0;width:424px;top:18px;background:#fff;color:#000;text-align:right">model call</i>
-<i style="left:430px;width:258px;top:52px;background:#a8a8a8;color:#000">tool: search_docs</i>
-<i style="left:430px;width:176px;top:86px;background:#525252;color:#fff">tool: get_order</i>
-<i style="left:694px;width:506px;top:18px;background:#fff;color:#000">model call</i>
+<i style="left:0;width:424px;top:532px;background:#161616;color:#fff;text-align:right">model call</i>
+<i style="left:430px;width:258px;top:564px;background:#6f6f6f;color:#fff">tool: search_docs</i>
+<i style="left:430px;width:176px;top:596px;background:#c6c6c6;color:#161616">tool: get_order</i>
+<i style="left:694px;width:506px;top:532px;background:#161616;color:#fff">model call</i>
 </div>
