@@ -41,6 +41,12 @@ export default function Privacy() {
           response times, readiness and version). They never include prompts, answers or your model keys.
         </li>
         <li>
+          <strong>Deployment traces:</strong> for each request, agents you deploy report the steps they took: which model and
+          tools they used (by the names in your harness), how long each step took, token counts, and whether a step failed and
+          why (as a category such as &ldquo;timed out&rdquo;). They never include prompts, answers, tool inputs or results, error
+          messages, or who made the request.
+        </li>
+        <li>
           <strong>Usage analytics, only if you accept:</strong> Google Analytics measures visits to this site and the app (pages
           viewed and a few product events, never what you type). It loads, and sets its cookies, only after you click Accept;
           &ldquo;Cookie settings&rdquo; at the bottom of the page (or in the app&apos;s account settings) changes your answer.
@@ -79,7 +85,7 @@ export default function Privacy() {
       <ul>
         <li><strong>Hetzner</strong> (Finland): the server the app runs on.</li>
         <li><strong>Neon</strong> (database, Frankfurt, Germany): your account and work.</li>
-        <li><strong>Cloudflare</strong>: network and security in front of the site and app, test instances and builds, storage for builds and backups, and deployment heartbeats.</li>
+        <li><strong>Cloudflare</strong>: network and security in front of the site and app, test instances and builds, storage for builds and backups, and deployment heartbeats and traces.</li>
         <li><strong>Resend</strong>: sending emails.</li>
         <li><strong>Polar</strong> (merchant of record): payments, tax and invoices for paid plans.</li>
         <li><strong>Google</strong>: sign-in (if you use it) and analytics.</li>
@@ -93,6 +99,7 @@ export default function Privacy() {
         <li>Your account and work: until you ask us to delete them.</li>
         <li>The audit log: one year, even after an organization is deleted.</li>
         <li>Deployment heartbeats: three months.</li>
+        <li>Deployment traces: up to three months, and deleted when the deployment is removed.</li>
         <li>Database backups: 30 days.</li>
       </ul>
 
