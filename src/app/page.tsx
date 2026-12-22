@@ -33,7 +33,7 @@ const steps = [
 const operate = [
   {
     title: "Your cloud, no keys shared",
-    body: "Connect your AWS account with one CloudFormation stack: OpenHarness gets short-lived access to what it creates, never your keys. Pick a region and server size, with the monthly cost shown before you deploy.",
+    body: "Connect your AWS account with one CloudFormation stack, or your Google Cloud project or Azure subscription with one Cloud Shell script: OpenHarness gets short-lived access to what it creates, never your keys. Pick a region and server size, with the monthly cost shown before you deploy.",
   },
   {
     title: "HTTPS endpoint and API keys",
@@ -45,7 +45,7 @@ const operate = [
   },
   {
     title: "Pause when you don't need it",
-    body: "Pausing stops the server and keeps its disk, secrets and API keys, so AWS bills only for the disk and secrets. Resume brings it back at the same address.",
+    body: "Pausing stops the server and keeps its disk, secrets and API keys, so your cloud bills only for what's kept, mostly the disk. Resume brings it back at the same address.",
   },
   {
     title: "Metrics",
@@ -107,7 +107,7 @@ const faqs = [
   },
   {
     q: "Can I deploy it to my cloud from here?",
-    a: "Yes, into your own AWS, Google Cloud or Azure account. AWS is live today: connect it with one CloudFormation stack (no AWS keys leave your hands), point an environment at a version and deploy. The agent runs in your account behind an HTTPS endpoint, with API keys, metrics and alerts managed from OpenHarness, and updates roll out with no downtime. Google Cloud and Azure are coming soon, with the same keyless setup.",
+    a: "Yes, into your own AWS, Google Cloud or Azure account. Connect it once, with one CloudFormation stack on AWS or one Cloud Shell script on Google Cloud and Azure (no cloud keys leave your hands), then point an environment at a version and deploy. The agent runs in your account behind an HTTPS endpoint, with API keys, metrics and alerts managed from OpenHarness, and updates roll out with no downtime.",
   },
   {
     q: "How do versions work?",
@@ -331,7 +331,6 @@ export default function Home() {
           <div className="card roadmap">
             <h3>On the roadmap</h3>
             <ul>
-              <li>Google Cloud and Azure deploys, joining AWS</li>
               <li>Autoscaling for deployed agents</li>
               <li>Alerts to Slack and webhooks, alongside email</li>
               <li>A CLI and a public API</li>

@@ -11,7 +11,7 @@ const mail = <a href={`mailto:${CONTACT}`}>{CONTACT}</a>;
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy policy" updated="18 December 2026">
+    <LegalPage title="Privacy policy" updated="22 December 2026">
       <p>
         OpenHarness (openharness.tech and app.openharness.tech) is run by <Operator />, an individual, who is responsible for the
         personal data described here. Questions and requests: {mail}.
@@ -30,7 +30,7 @@ export default function Privacy() {
         </li>
         <li>
           <strong>Your work:</strong> organizations and their members, the harnesses you build and their versions, builds, cloud
-          account connections (an AWS account ID and the role you created for us), deployments and their API keys (we keep only a
+          account connections (the AWS account, Google Cloud project or Azure subscription ID, and the identity you created there for us), deployments and their API keys (we keep only a
           hash of each key).
         </li>
         <li>

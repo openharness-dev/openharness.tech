@@ -83,7 +83,7 @@ const faq: { q: string; a: string }[] = [
   },
   {
     q: "Do you charge for my cloud or model usage?",
-    a: "No. Your agents run in your own AWS account and call your model provider directly, so those providers bill you. OpenHarness charges only for the plan and active deployments. The app shows an estimate of each deployment's cloud cost.",
+    a: "No. Your agents run in your own AWS, Google Cloud or Azure account and call your model provider directly, so those providers bill you. OpenHarness charges only for the plan and active deployments. The app shows an estimate of each deployment's cloud cost.",
   },
   {
     q: "How does the free trial work?",
