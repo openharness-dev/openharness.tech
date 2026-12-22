@@ -7,9 +7,9 @@ import "./globals.css";
 const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-plex-sans" });
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "600"], display: "swap", variable: "--font-plex-mono" });
 
-const title = "OpenHarness: build your own AI agent";
+const title = "OpenHarness: deploy AI agents to your own cloud";
 const description =
-  "Customize every part of an AI agent's harness (model, prompt, tools, memory, loop, guardrails and more), test it live, then deploy it to your own AWS, Google Cloud or Azure account with an OpenAI-compatible API.";
+  "Design an AI agent in your browser, deploy it to your own AWS, Google Cloud or Azure account, and see every step it takes.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: title }],
+    images: [{ url: "/og.png?v=2", width: 1200, height: 630, alt: title }],
   },
-  twitter: { card: "summary_large_image", title, description, images: [{ url: "/og.png", alt: title }] },
+  twitter: { card: "summary_large_image", title, description, images: [{ url: "/og.png?v=2", alt: title }] },
 };
 
 export const viewport: Viewport = {
