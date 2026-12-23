@@ -10,7 +10,9 @@ import { join } from "node:path";
 
 const OUT = "out";
 const appUrl = (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
-const ga = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
+// Cloudflare Web Analytics (no cookies): Cloudflare adds its script to the
+// pages as it serves them, and it reports to /cdn-cgi/rum on this domain.
+const analytics = "https://static.cloudflareinsights.com";
 
 function* files(dir, ext) {
   for (const name of readdirSync(dir)) {
@@ -61,11 +63,11 @@ for (const file of html(OUT)) {
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' ${[...hashes].join(" ")} ${ga}`,
+  `script-src 'self' ${[...hashes].join(" ")} ${analytics}`,
   "style-src 'self'",
-  `img-src 'self' data: ${ga}`,
+  "img-src 'self' data:",
   "font-src 'self'",
-  `connect-src 'self' ${ga}`,
+  "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   `form-action 'self' ${appUrl}`,
