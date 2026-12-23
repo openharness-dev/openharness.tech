@@ -11,7 +11,7 @@ const mail = <a href={`mailto:${CONTACT}`}>{CONTACT}</a>;
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy policy" updated="22 December 2026">
+    <LegalPage title="Privacy policy" updated="23 December 2026">
       <p>
         OpenHarness (openharness.tech and app.openharness.tech) is run by <Operator />, an individual, who is responsible for the
         personal data described here. Questions and requests: {mail}.
@@ -47,9 +47,9 @@ export default function Privacy() {
           messages, or who made the request.
         </li>
         <li>
-          <strong>Usage analytics, only if you accept:</strong> Google Analytics measures visits to this site and the app (pages
-          viewed and a few product events, never what you type). It loads, and sets its cookies, only after you click Accept;
-          &ldquo;Cookie settings&rdquo; at the bottom of the page (or in the app&apos;s account settings) changes your answer.
+          <strong>Visit statistics:</strong> Cloudflare Web Analytics counts visits to this site, the app and the documentation: the
+          address of the page, the site you came from, your country, the type of browser and device, and how fast the page loaded.
+          It sets no cookies, stores nothing in your browser, and we don&apos;t use it to identify you. It never includes what you type.
         </li>
       </ul>
 
@@ -85,10 +85,10 @@ export default function Privacy() {
       <ul>
         <li><strong>Hetzner</strong> (Finland): the server the app runs on.</li>
         <li><strong>Neon</strong> (database, Frankfurt, Germany): your account and work.</li>
-        <li><strong>Cloudflare</strong>: network and security in front of the site and app, test instances and builds, storage for builds and backups, and deployment heartbeats and traces.</li>
+        <li><strong>Cloudflare</strong>: network and security in front of the site and app, test instances and builds, storage for builds and backups, deployment heartbeats and traces, and visit statistics.</li>
         <li><strong>Resend</strong>: sending emails.</li>
         <li><strong>Polar</strong> (merchant of record): payments, tax and invoices for paid plans.</li>
-        <li><strong>Google</strong>: sign-in (if you use it) and analytics.</li>
+        <li><strong>Google</strong>: sign-in (if you use it).</li>
         <li><strong>GitHub</strong>: sign-in (if you use it).</li>
         <li><strong>Amazon Web Services</strong>: only in your own account, through the role you created, to deploy your agents.</li>
       </ul>
@@ -115,9 +115,9 @@ export default function Privacy() {
 
       <h2>Cookies</h2>
       <p>
-        The app uses a cookie to keep you signed in, which it can&apos;t work without, and one that remembers your answer about
-        analytics (shared by this site and the app). Google Analytics sets cookies only if you accept. Your browser also remembers
-        your light or dark theme.
+        The app uses a cookie to keep you signed in, which it can&apos;t work without. Your browser also remembers your choices, such
+        as the light or dark theme. We don&apos;t use advertising or analytics cookies. We used Google Analytics, with your consent,
+        until 23 December 2026; any cookies left from it are no longer used, and you can delete them in your browser.
       </p>
 
       <h2>Children</h2>
