@@ -11,7 +11,7 @@ const mail = <a href={`mailto:${CONTACT}`}>{CONTACT}</a>;
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy policy" updated="23 December 2026">
+    <LegalPage title="Privacy policy" updated="24 December 2026">
       <p>
         OpenHarness (openharness.tech and app.openharness.tech) is run by <Operator />, an individual, who is responsible for the
         personal data described here. Questions and requests: {mail}.
@@ -85,7 +85,7 @@ export default function Privacy() {
       <ul>
         <li><strong>Hetzner</strong> (Finland): the server the app runs on.</li>
         <li><strong>Neon</strong> (database, Frankfurt, Germany): your account and work.</li>
-        <li><strong>Cloudflare</strong>: network and security in front of the site and app, test instances and builds, storage for builds and backups, deployment heartbeats and traces, and visit statistics.</li>
+        <li><strong>Cloudflare</strong>: network and security in front of the site and app, test instances and builds, storage for builds and backups, deployment heartbeats and traces, usage history, and visit statistics.</li>
         <li><strong>Resend</strong>: sending emails.</li>
         <li><strong>Polar</strong> (merchant of record): payments, tax and invoices for paid plans.</li>
         <li><strong>Google</strong>: sign-in (if you use it).</li>
@@ -99,6 +99,11 @@ export default function Privacy() {
         <li>Your account and work: until you ask us to delete them.</li>
         <li>The audit log: one year, even after an organization is deleted.</li>
         <li>Deployment heartbeats: three months.</li>
+        <li>
+          Usage history: daily totals from the heartbeats, which plan and features each organization uses, and the days each account
+          was active. We keep it with no fixed end date, also after an account or organization is deleted. It never includes your
+          name or email address; an organization&apos;s name is removed when the organization is deleted.
+        </li>
         <li>Deployment traces: up to three months, and deleted when the deployment is removed.</li>
         <li>Database backups: 30 days.</li>
       </ul>
