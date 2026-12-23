@@ -70,7 +70,6 @@ jobs:
     env:
       SITE_URL: https://openharness.tech
       APP_URL: https://app.openharness.tech
-      OPENHARNESS_GA_ID: ${{ vars.OPENHARNESS_GA_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

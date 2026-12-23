@@ -8,8 +8,7 @@ COPY . .
 # Baked into the static HTML (see src/config.ts).
 ARG SITE_URL=https://openharness.tech
 ARG APP_URL=https://app.openharness.tech
-ARG OPENHARNESS_GA_ID=
-ENV SITE_URL=$SITE_URL APP_URL=$APP_URL OPENHARNESS_GA_ID=$OPENHARNESS_GA_ID NEXT_TELEMETRY_DISABLED=1
+ENV SITE_URL=$SITE_URL APP_URL=$APP_URL NEXT_TELEMETRY_DISABLED=1
 RUN npm run lint && npm run typecheck && npm run build
 
 FROM nginxinc/nginx-unprivileged:1.31.7-alpine

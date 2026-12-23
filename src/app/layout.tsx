@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { GA_ID, SITE_URL, STAGING } from "@/config";
+import { SITE_URL, STAGING } from "@/config";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -54,11 +54,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {children}
         <script defer src="/theme.js" />
-        {GA_ID ? (
-          // Asks first; Google Analytics loads only after the visitor accepts.
-          // An external file: the CSP allows no inline script it hasn't hashed.
-          <script defer src="/consent.js" data-id={GA_ID} />
-        ) : null}
       </body>
     </html>
   );
